@@ -1,0 +1,1 @@
+Translated by [wplook.ru](http://wplook.ru)
