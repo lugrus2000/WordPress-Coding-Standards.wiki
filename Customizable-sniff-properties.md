@@ -1,22 +1,22 @@
-The behaviour of some sniffs can be changed by setting certain sniff properties in your ruleset.
-On this page you will find the properties used in the WordPressCS sniff library which are available for customization.
+Поведение некоторых сниффов можно изменить, установив определенные свойства сниффа в вашем наборе правил.
+На этой странице вы найдете свойства, используемые в снифф-библиотеке WordPressCS, которые доступны для настройки.
 
-For more information about changing sniff behaviour by customizing your ruleset and how to pass different types of values via the ruleset, please read the [PHPCS Annotated ruleset wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml).
+Для получения дополнительной информации об изменении поведения анализа путем настройки набора правил и о том, как передавать различные типы значений через набор правил, прочтите [вики-страницу набора правил с аннотациями PHPCS] (https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated- набор правил.xml).
 
-As of `PHP_CodeSniffer` 3.3.0, a new format is supported for passing array properties to PHPCS from a custom ruleset.
-This new format is fully supported by WordPressCS.
-For details, please see the [PHPCS 3.3.0 release notes](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.0).
-You are encouraged to upgrade your custom ruleset to the new format. Support for the old format will be removed in `PHP_CodeSniffer` 4.0.
+Начиная с PHP_CodeSniffer 3.3.0, поддерживается новый формат для передачи свойств массива в PHPCS из пользовательского набора правил.
+Этот новый формат полностью поддерживается WordPressCS.
+Подробности см. в [примечаниях к выпуску PHPCS 3.3.0](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.0).
+Вам рекомендуется обновить свой собственный набор правил до нового формата. Поддержка старого формата будет удалена в PHP_CodeSniffer 4.0.
 
-Array properties passed in from a custom ruleset need to have a `type="array"` attribute. WordPressCS was lenient when this attribute was missing and would convert an array passed as a comma delimited string to an array. However, this behaviour was deprecated in WordPressCS 1.0.0 and as of WordPressCS 2.0, support for incorrectly passed array properties has been removed.
+Свойства массива, передаваемые из пользовательского набора правил, должны иметь атрибут `type="array"`. WordPressCS проявлял снисходительность, когда этот атрибут отсутствовал, и конвертировал массив, переданный в виде строки, разделенной запятыми, в массив. Однако такое поведение устарело в WordPressCS 1.0.0, а начиная с WordPressCS 2.0 поддержка неправильно переданных свойств массива была удалена.
 
-WordPressCS also uses a number of upstream sniffs.
-* For a list of customizable sniff properties for the PHP_CodeSniffer native sniffs - sniffs starting with `Generic`, `PEAR`, `PSR1`, `PSR2`, `PSR12`, `Squiz` or `Zend` -, please see the [PHPCS Customisable Sniff Properties wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
-* For a list of customizable sniff properties for the PHPCSExtra sniffs - sniffs starting with `Modernize`, `NormalizedArrays` or `Universal` -, please see the [PHPCSExtra README](https://github.com/PHPCSStandards/PHPCSExtra).
+WordPressCS также использует ряд восходящих сниффов.
+* Список настраиваемых свойств сниффа для собственных сниффов PHP_CodeSniffer — сниффов, начинающихся с `Generic`, `PEAR`, `PSR1`, `PSR2`, `PSR12`, `Squiz` или `Zend` - см. [PHPCS Customisable Sniff Properties wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
+* Список настраиваемых свойств сниффа для сниффов PHPCSExtra (начинающихся с «Modernize», «NormalizedArrays» или «Universal») см. [PHPCSExtra README](https://github.com/PHPCSStandards/PHPCSExtra).
 
-## Table of contents
+## Оглавление
 
-- [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
+- [Свойства, которые настоятельно рекомендуется установить](#properties-strongly-recommended-to-be-set)
   * [WordPress.WP.I18n: setting your text domain](#wordpresswpi18n-setting-your-text-domain)
     + [Setting text_domain from the command line (WordPressCS 0.11.0+)](#setting-text_domain-from-the-command-line-wordpresscs-0110)
   * [WordPress.NamingConventions.PrefixAllGlobals: prefix everything in the global namespace](#wordpressnamingconventionsprefixallglobals-prefix-everything-in-the-global-namespace)
