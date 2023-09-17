@@ -1,96 +1,95 @@
-There are several different sniffs that will flag code that uses input data (the `$_POST`, `$_GET`, and `$_REQUEST` superglobal variables, etc.). This page explains what these errors mean, and gives some examples of how to fix them.
+Существует несколько различных сниффов, которые помечают код, использующий входные данные (суперглобальные переменные `$_POST`, `$_GET` и `$_REQUEST` и т. д.). На этой странице объясняется, что означают эти ошибки, и приведены примеры их устранения.
 
-## Validation
+## Проверка
 
-If you have the following code:
+Если у вас есть следующий код:
 
 ```php
 if ( 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-You'll get an error about a non-validated input variable. You might get the following errors:
+Вы получите сообщение об ошибке о непроверенной входной переменной. Вы можете получить следующие ошибки:
 
 ```
- WARNING | Detected access of super global var $_POST,probably need manual inspection.
- ERROR   | Detected usage of a non-validated input variable: $_POST 
+ WARNING | Обнаружен доступ к суперглобальной переменной $_POST, возможно, требуется проверка вручную.
+ ERROR   | Обнаружено использование непроверенной входной переменной: $_POST.
 ```
 
-Our focus right now is that "non-validated input variable" error. What does that mean?
+Сейчас мы сосредоточены на ошибке «непроверенная входная переменная». Что это значит?
 
-WordPressCS is asking you to *validate* that the `auth_step` key even exists in the `$_POST` array. To fix that error, you'd modify your code to look like this:
+WordPressCS просит вас *подтвердить* существование ключа `auth_step` в массиве `$_POST`. Чтобы исправить эту ошибку, вы должны изменить свой код, чтобы он выглядел следующим образом:
 
 ```php
 if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-Any time that you are accessing input data, you need to first validate that the data you want was really included in the request. That's what this error is for.
+Каждый раз, когда вы получаете доступ к входным данным, вам необходимо сначала убедиться, что нужные вам данные действительно включены в запрос. Вот для чего эта ошибка.
 
-In addition to `isset()` you could also use `empty()` to validate the data. That allows you to check that the value is sent and isn't empty at the same time:
+В дополнение к `isset()` вы также можете использовать `empty()` для проверки данных. Это позволяет вам проверить, что значение отправлено и в то же время не пусто:
 
 ```php
 if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-This is sometimes useful.
+Иногда это полезно
 
 ## Slashing
 
-Let's look at another example:
+Давайте посмотрим на другой пример:
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
     $foo = $_POST['foo']; // ...
 ```
 
-In this example we are properly validating that the `foo` key is set in the `$_POST` array before attempting to access it. But we'll likely get these other errors:
-
+В этом примере мы правильно проверяем, что ключ `foo` установлен в массиве `$_POST`, прежде чем пытаться получить к нему доступ. Но мы, скорее всего, получим следующие ошибки:
 
 ```
-ERROR   | Detected usage of a non-sanitized input variable: $_POST 
-ERROR   | Missing wp_unslash() before sanitization.
+ERROR   | Обнаружено использование необработанной входной переменной: $_POST. (Detected usage of a non-sanitized input variable: $_POST) 
+ERROR   | Перед очисткой отсутствует `wp_unslash()`. (Missing wp_unslash() before sanitization).
 ```
 
-Let's look at that second error first. WordPressCS is asking us to pass the input data through `wp_unslash()`. Why is this necessary? Because WordPress "magic-quotes" all of the input superglobals (`$_GET`, `$_POST`, etc.). Any time there is a quote mark (`'` or `"`) in an input string, it is "escaped" with a backslash: `\'` or `\"`. So if you had a string like `That's cool`, it would be *slashed*, turning it into `That\'s cool`. To undo WordPress's slashing, we need to use `wp_unslash()` to remove any slashes that it added to the user input. Otherwise, when the data is saved to the database and then later pulled back out of the database and displayed, it will have those extra slashes in it.
+Давайте сначала посмотрим на вторую ошибку. WordPressCS просит нас передать входные данные через wp_unslash(). Почему это необходимо? Потому что WordPress «магически заключает в кавычки» все входные суперглобальные переменные (`$_GET`, `$_POST` и т. д.). Каждый раз, когда во входной строке присутствует кавычка (`'` или `"`), она "экранируется" обратной косой чертой: `\'` или `\"`. Итак, если бы у вас была строка типа «Это круто», ее бы *обрезали*, превратив в «Это круто». Чтобы отменить косую черту в WordPress, нам нужно использовать `wp_unslash()`, чтобы удалить любые косые черты, добавленные к пользовательскому вводу. В противном случае, когда данные сохраняются в базе данных, а затем извлекаются из базы данных и отображаются, в них будут присутствовать дополнительные косые черты.
 
-It is strange, I know. See [#172](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/issues/172) and core tickets [#24106](https://core.trac.wordpress.org/ticket/24106) and [#18322](https://core.trac.wordpress.org/ticket/18322).
+Это странно, я знаю. См. [#172](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/issues/172) и основные билеты [#24106](https://core.trac.wordpress.org/ Ticket/24106) и [#18322](https://core.trac.wordpress.org/ticket/18322).
 
-To fix this error, we need to *unslash* the input data before using it, like this:
+Чтобы исправить эту ошибку, нам нужно *отменить косую черту* входных данных перед их использованием, например:
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
     $foo = wp_unslash( $_POST['foo'] ); // ...
 ```
 
-## Sanitization
+## Санитарная обработка
 
-This still leaves us with our other error though:
+Однако это все равно оставляет нам еще одну ошибку:
 
 ```
-ERROR   | Detected usage of a non-sanitized input variable: $_POST 
+ERROR   | Detected usage of a non-sanitized input variable: $_POST **(Обнаружено использование необработанной входной переменной: $_POST.)**
 ```
 
-Now we need to fix that. What WordPressCS is asking us to do is sanitize the input data before we use it. Exactly how that is done will depend on the type of data that `$_POST['foo']` is. If it is a URL, we would use `sanitize_url()` to sanitize it. If it is an email address, we'd use `sanitize_email()`. If it is a generic string of text, we'd use `sanitize_text_field()`, like this:
+Теперь нам нужно это исправить. WordPressCS просит нас очистить входные данные перед их использованием. То, как именно это будет сделано, будет зависеть от типа данных `$_POST['foo']`. Если это URL-адрес, мы бы использовали `sanitize_url()` для его очистки. Если это адрес электронной почты, мы бы использовали `sanitize_email()`. Если это общая текстовая строка, мы бы использовали `sanitize_text_field()`, например:
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
     $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) ); // ...
 ```
 
-It is also possible that the input data could be a complex array structure. For more information on how to deal with that, see our wiki page on [sanitizing array input data](Sanitizing-array-input-data).
+Также возможно, что входные данные могут представлять собой сложную структуру массива. Дополнительную информацию о том, как с этим справиться, можно найти на нашей вики-странице [очистка входных данных массива](Sanitizing-array-input-data).
 
-For a complete list of sanitizing functions which WordPressCS recognizes, check [`WordPressCS\WordPress\Helpers\SanitizationHelperTrait::$sanitizingFunctions`](https://github.com/WordPress/WordPress-Coding-Standards/blob/develop/WordPress/Helpers/SanitizationHelperTrait.php). You can also check the [WordPress Common APIs handbook](https://developer.wordpress.org/apis/security/sanitizing/) for more information.
+Полный список функций очистки, которые распознает WordPressCS, можно найти в [`WordPressCS\WordPress\Helpers\SanitizationHelperTrait::$sanitizingFunctions`](https://github.com/WordPress/WordPress-Coding-Standards/blob/develop/WordPress/ Помощники/SanitizationHelperTrait.php). Вы также можете просмотреть [Справочник по общим API WordPress] (https://developer.wordpress.org/apis/security/sanitizing/) для получения дополнительной информации.
 
-## Nonces
+## одноразовые номера
 
-In all of the above examples, you'll probably also encounter another error:
+Во всех приведенных выше примерах вы, вероятно, также столкнетесь с другой ошибкой:
 
 ```
- ERROR   | Processing form data without nonce verification 
+ ERROR   | Processing form data without nonce verification () **(Обработка данных формы без проверки nonce())**
 ```
 
-WordPressCS is telling you that you are processing input data without [using a nonce to guard against CSRF](https://developer.wordpress.org/apis/security/nonces/).
+WordPressCS сообщает вам, что вы обрабатываете входные данные без [использования nonce для защиты от CSRF] (https://developer.wordpress.org/apis/security/nonces/).
 
-Let's take our previous example, and assume that you've added a nonce to the request, that will end up in `$_POST['foo_nonce']`. We'd verify that nonce like this:
+Давайте возьмем наш предыдущий пример и предположим, что вы добавили в запрос nonce, который в конечном итоге окажется в `$_POST['foo_nonce']`. Мы проверим этот nonce следующим образом:
 
 ```php
 if (
@@ -100,10 +99,10 @@ if (
     $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) ); // ...
 ```
 
-This will fix the error.
+Это исправит ошибку.
 
-There are a few things that you should take note of:
+Есть несколько вещей, на которые вам следует обратить внимание:
 
-- We need to validate `$_POST['foo_nonce']` just like any other input data.
-- It also needs to be sanitized, since `wp_verify_nonce()` is a pluggable function, and so it isn't considered a sanitizing function itself.
-- Since a nonce will only include alpha-numeric characters, we use `sanitize_key()` to sanitize it. Because `sanitize_key()` will automatically strip out any quotes or slashes, WordPressCS will know that `wp_unslash()` isn't needed in this case, and won't report a slashing error.
+— Нам нужно проверить `$_POST['foo_nonce']` так же, как и любые другие входные данные.
+- Ее также необходимо очистить, поскольку `wp_verify_nonce()` является подключаемой функцией и поэтому сама по себе не считается функцией очистки.
+- Поскольку одноразовый номер будет включать только буквенно-цифровые символы, мы используем `sanitize_key()` для его очистки. Поскольку `sanitize_key()` автоматически удаляет любые кавычки и косые черты, WordPressCS будет знать, что `wp_unslash()` в этом случае не требуется, и не будет сообщать об ошибке косой черты.
