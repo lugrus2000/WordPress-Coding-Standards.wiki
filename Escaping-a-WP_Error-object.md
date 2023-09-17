@@ -1,4 +1,4 @@
-Say you have some code like this:
+Скажем, у вас есть такой код:
 
 ```php
 if ( is_wp_error( $foo ) ) {
@@ -6,28 +6,29 @@ if ( is_wp_error( $foo ) ) {
 }
 ```
 
-WordPressCS will give you an error like:
+WordPressCS выдаст вам ошибку типа:
 
-> Expected next thing to be an escaping function, not $foo.
+> Ожидается, что следующей вещью будет экранирующая функция, а не `$foo`.
 
-If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you can use the `phpcs:ignore` comment, so that WordPressCS will ignore it, like this:
+Если вы абсолютно уверены, что все данные в объекте `WP_Error` экранированы, вы можете использовать комментарий `phpcs:ignore`, чтобы WordPressCS проигнорировал его, например:
 
 ```php
 wp_die( $foo ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $foo is escaped before being passed in.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped — $foo экранируется перед передачей.
 ```
 
-However, usually, you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` objects. So you'd have to create your own custom function, like this:
+Однако обычно вам нужно избежать объекта `WP_Error` вместо того, чтобы игнорировать эту проблему. К сожалению, WordPress не включает никаких функций для экранирования объектов WP_Error. Поэтому вам придется создать свою собственную функцию, например:
 
 ```php
 /**
- * Escape a WP_Error object for passing directly to wp_die().
+* Экранируйте объект `WP_Error` для прямой передачи в `wp_die()`.
  *
- * The wp_die() function accepts an WP_Error object as the first parameter, but it
- * does not escape its contents before printing it out to the user. By passing
- * the object through this function before giving it to wp_die(), the potential for
- * XSS should be avoided.
+ * Функция `wp_die()` принимает объект `WP_Error` в качестве первого параметра, но
+ * не экранирует свое содержимое перед распечаткой его пользователю. Проходя мимо
+ * объект через эту функцию, прежде чем передать его в `wp_die()`, вероятность
+ * Следует избегать `XSS`.
  *
- * Example:
+ * Пример:
  *
  * wp_die( my_prefix_escape_wp_error( $error ) );
  *
@@ -65,13 +66,13 @@ function my_prefix_escape_wp_error( $error ) {
 }
 ```
 
-Then you could escape the `WP_Error` object like this:
+Тогда вы можете избежать объекта `WP_Error` следующим образом:
 
 ```php
     wp_die( my_prefix_escape_wp_error( $foo ) );
 ```
 
-Of course, WordPressCS won't recognize this as an escaping function unless you modify your custom PHPCS ruleset like so:
+Конечно, WordPressCS не распознает это как экранирующую функцию, если вы не измените свой собственный набор правил PHPCS следующим образом:
 
 ```xml
 	<rule ref="WordPress.Security.EscapeOutput">
