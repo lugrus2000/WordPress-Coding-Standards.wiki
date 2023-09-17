@@ -1,25 +1,25 @@
-Welcome to the WordPress-Coding-Standards wiki!
+Добро пожаловать в вики WordPress-Coding-Standards!
 
-Here you can learn things like how to:
+Здесь вы можете научиться таким вещам, как:
 
-- [Customize the behaviour of WordPressCS using custom properties in your ruleset](Customizable-sniff-properties)
-- [Fix errors relating to sanitizing input data](Fixing-errors-for-input-data), including:
-   - [Sanitizing array input data](Sanitizing-array-input-data).
-- Fix errors related to escaping, like how to:
-   - [Escape a `WP_Error` object](Escaping-a-WP_Error-object).
-- And if all else fails, [you can ignore parts of a file](Ignoring-Parts-of-a-File).
-- Set up your IDE to work with PHP_CodeSniffer & WordPressCS
-   - [Setting up WordPressCS to work in Atom](Setting-up-WordPressCS-to-work-in-Atom)
-   - [Setting up WordPressCS when using Eclipse with XAMPP](How-to-use-WordPressCS-with-Eclipse-and-XAMPP)
-   - [Setting up WordPressCS to work in Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
-   - [Setting up WordPressCS to work in PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (external link)
-   - [Setting up WordPressCS to work in Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
-   - [Setting up WordPressCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
-- Run in CI
-  - [Running in GitHub Actions](Running-in-GitHub-Actions)
-  - [Running in Travis](Running-in-Travis)
-- Upgrade guides
-  - [Upgrade Guide to WordPressCS 3.0.0 for ruleset maintainers and end-users](Upgrade-Guide-to-WordPressCS-3.0.0-for-ruleset-maintainers)
-  - [Upgrade Guide to WordPressCS 3.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-3.0.0-for-Developers-of-external-standards)
-  - [Upgrade Guide to WordPressCS 2.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
-- [Learn about the project's history](Project-Timeline)
+- [Настройте поведение WordPressCS, используя пользовательские свойства в вашем наборе правил.](Customizable-sniff-properties)
+- [Исправить ошибки, связанные с очисткой входных данных.](Fixing-errors-for-input-data), including:
+   - [Очистка входных данных массива](Sanitizing-array-input-data).
+- Исправьте ошибки, связанные с экранированием, например, как:
+   - [Экранирование объекта `WP_Error`](Escaping-a-WP_Error-object).
+- А если ничего не помогает, [вы можете игнорировать части файла](Ignoring-Parts-of-a-File).
+- Настройте свою IDE для работы с PHP_CodeSniffer и WordPressCS.
+   - [Настройка WordPressCS для работы в Atom](Setting-up-WordPressCS-to-work-in-Atom)
+- [Настройка WordPressCS при использовании Eclipse с XAMPP](How-to-use-WordPressCS-with-Eclipse-and-XAMPP)
+- [Настройка WordPressCS для работы в Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
+- [Настройка WordPressCS для работы в PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (внешняя ссылка)
+- [Настройка WordPressCS для работы в Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
+- [Настройка WordPressCS для работы в Visual Studio с Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
+- Запуск в CI
+  - [Выполнение действий GitHub](Running-in-GitHub-Actions)
+  - [Выполнение действий в Travis](Running-in-Travis)
+- Руководства по обновлению
+  - [Руководство по обновлению до WordPressCS 3.0.0 для сопровождающих набора правил и конечных пользователей](Upgrade-Guide-to-WordPressCS-3.0.0-for-ruleset-maintainers)
+- [Руководство по обновлению WordPressCS 3.0.0 для разработчиков внешних стандартов](Upgrade-Guide-to-WordPressCS-3.0.0-for-Developers-of-external-standards)
+- [Руководство по обновлению WordPressCS 2.0.0 для разработчиков внешних стандартов](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+- [Узнать об истории проекта](Project-Timeline)
