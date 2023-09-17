@@ -1,4 +1,5 @@
 IDE configuration
+* [Главная](Home)
 * [Atom](Setting-up-WordPressCS-to-work-in-Atom)
 * [Eclipse с XAMPP](How-to-use-WordPressCS-with-Eclipse-and-XAMPP)
 * [Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
