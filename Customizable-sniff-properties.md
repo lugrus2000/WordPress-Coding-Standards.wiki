@@ -1,7 +1,7 @@
 Поведение некоторых сниффов можно изменить, установив определенные свойства сниффа в вашем наборе правил.
 На этой странице вы найдете свойства, используемые в снифф-библиотеке WordPressCS, которые доступны для настройки.
 
-Для получения дополнительной информации об изменении поведения анализа путем настройки набора правил и о том, как передавать различные типы значений через набор правил, прочтите [вики-страницу набора правил с аннотациями PHPCS] (https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated- набор правил.xml).
+Для получения дополнительной информации об изменении поведения анализа путем настройки набора правил и о том, как передавать различные типы значений через набор правил, прочтите [вики-страницу набора правил с аннотациями PHPCS](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml).
 
 Начиная с PHP_CodeSniffer 3.3.0, поддерживается новый формат для передачи свойств массива в PHPCS из пользовательского набора правил.
 Этот новый формат полностью поддерживается WordPressCS.
@@ -11,66 +11,66 @@
 Свойства массива, передаваемые из пользовательского набора правил, должны иметь атрибут `type="array"`. WordPressCS проявлял снисходительность, когда этот атрибут отсутствовал, и конвертировал массив, переданный в виде строки, разделенной запятыми, в массив. Однако такое поведение устарело в WordPressCS 1.0.0, а начиная с WordPressCS 2.0 поддержка неправильно переданных свойств массива была удалена.
 
 WordPressCS также использует ряд восходящих сниффов.
-* Список настраиваемых свойств сниффа для собственных сниффов PHP_CodeSniffer — сниффов, начинающихся с `Generic`, `PEAR`, `PSR1`, `PSR2`, `PSR12`, `Squiz` или `Zend` - см. [PHPCS Customisable Sniff Properties wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
-* Список настраиваемых свойств сниффа для сниффов PHPCSExtra (начинающихся с «Modernize», «NormalizedArrays» или «Universal») см. [PHPCSExtra README](https://github.com/PHPCSStandards/PHPCSExtra).
+* Список настраиваемых свойств сниффа для собственных сниффов PHP_CodeSniffer — сниффов, начинающихся с `Generic`, `PEAR`, `PSR1`, `PSR2`, `PSR12`, `Squiz` или `Zend` - см. в [ Вики-страница настраиваемых свойств PHPCS Sniff] (https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
+* Список настраиваемых свойств сниффа для сниффов PHPCSExtra (начинающихся с `Modernize`, `NormalizedArrays` или `Universal`) см. в [PHPCSExtra README](https://github.com/PHPCSStandards/PHPCSExtra).
 
 ## Оглавление
 
 - [Свойства, которые настоятельно рекомендуется установить](#properties-strongly-recommended-to-be-set)
-  * [WordPress.WP.I18n: setting your text domain](#wordpresswpi18n-setting-your-text-domain)
-    + [Setting text_domain from the command line (WordPressCS 0.11.0+)](#setting-text_domain-from-the-command-line-wordpresscs-0110)
-  * [WordPress.NamingConventions.PrefixAllGlobals: prefix everything in the global namespace](#wordpressnamingconventionsprefixallglobals-prefix-everything-in-the-global-namespace)
-    + [Setting prefixes from the command line](#setting-prefixes-from-the-command-line)
-  * [Various sniffs: set the minimum supported WP version](#various-sniffs-set-the-minimum-supported-wp-version)
-    + [Setting minimum supported WP version for all sniffs in one go (WordPressCS 0.14.0+)](#setting-minimum-supported-wp-version-for-all-sniffs-in-one-go-wordpresscs-0140)
-    + [Setting minimum supported WP version from the command line (WordPressCS 0.14.0+)](#setting-minimum-supported-wp-version-from-the-command-line-wordpresscs-0140)
-  * [WordPress.Files.FileName: allow filename exceptions for themes](#wordpressfilesfilename-allow-filename-exceptions-for-themes)
-  * [WordPress.WP.Capabilities: ensure recognition of custom capabilities](#wordpresswpcapabilities-ensure-recognition-of-custom-capabilities)
-  * [Various sniffs: custom unit test classes](#various-sniffs-custom-unit-test-classes)
-- [Optional properties](#optional-properties)
-  * [Various sniffs: excluding a group of checks](#various-sniffs-excluding-a-group-of-checks)
-  * [WordPress.Files.FileName: disregard class file name rules](#wordpressfilesfilename-disregard-class-file-name-rules)
-  * [WordPress.NamingConventions.ValidHookName: custom word delimiters in hook names](#wordpressnamingconventionsvalidhookname-custom-word-delimiters-in-hook-names)
-  * [WordPress.NamingConventions.ValidVariableName: mixed case property name exceptions](#wordpressnamingconventionsvalidvariablename-mixed-case-property-name-exceptions)
-  * [WordPress.WP.CronInterval: minimum interval](#wordpresswpcroninterval-minimum-interval)
-  * [WordPress.WP.PostsPerPage: customizing the post limit](#wordpresswppostsperpage-customizing-the-post-limit)
-  * [WordPress.DB.DirectDatabaseQuery: custom database query caching functions](#wordpressdbdirectdatabasequery-custom-database-query-caching-functions)
-  * [WordPress.Security.NonceVerification/ValidatedSanitizedInput: custom input sanitization functions](#wordpresssecuritynonceverificationvalidatedsanitizedinput-custom-input-sanitization-functions)
-  * [WordPress.Security.ValidatedSanitizedInput: input validation scope](#wordpresssecurityvalidatedsanitizedinput-input-validation-scope)
+* [WordPress.WP.I18n: настройка текстового домена](#wordpresswpi18n-setting-your-text-domain)
++ [Настройка text_domain из командной строки (WordPressCS 0.11.0+)](#setting-text_domain-from-the-command-line-wordpresscs-0110)
+* [WordPress.NamingConventions.PrefixAllGlobals: префикс всего в глобальном пространстве имен](#wordpressnamingconventionsprefixallglobals-prefix-everything-in-the-global-namespace)
++ [Установка префиксов из командной строки](#setting-prefixes-from-the-command-line)
+* [Различные сниффы: установите минимальную поддерживаемую версию WP](#various-sniffs-set-the-minimum-supported-wp-version)
++ [Установка минимальной поддерживаемой версии WP для всех сниффов за один раз (WordPressCS 0.14.0+)](#setting-minimum-supported-wp-version-for-all-sniffs-in-one-go-wordpresscs-0140)
++ [Установка минимально поддерживаемой версии WP из командной строки (WordPressCS 0.14.0+)](#setting-minimum-supported-wp-version-from-the-command-line-wordpresscs-0140)
+* [WordPress.Files.FileName: разрешить исключения имен файлов для тем](#wordpressfilesfilename-allow-filename-exceptions-for-themes)
+* [WordPress.WP.Capabilities: обеспечить распознавание пользовательских возможностей](#wordpresswpcapabilities-ensure-recognition-of-custom-capabilities)
+* [Различные варианты: пользовательские классы модульных тестов](#various-sniffs-custom-unit-test-classes)
+- [Дополнительные свойства](#optional-properties)
+* [Различные сниффы: исключая группу проверок](#various-sniffs-excluding-a-group-of-checks)
+  * [WordPress.Files.FileName: игнорировать правила имен файлов классов](#wordpressfilesfilename-disregard-class-file-name-rules)
+  * [WordPress.NamingConventions.ValidHookName: пользовательские разделители слов в именах крючков](#wordpressnamingconventionsvalidhookname-custom-word-delimiters-in-hook-names)
+  * [WordPress.NamingConventions.ValidVariableName: исключения имен свойств в смешанном регистре](#wordpressnamingconventionsvalidvariablename-mixed-case-property-name-exceptions)
+  * [WordPress.WP.CronInterval: минимальный интервал](#wordpresswpcroninterval-minimum-interval)
+  * [WordPress.WP.PostsPerPage: настройка лимита сообщений](#wordpresswppostsperpage-customizing-the-post-limit)
+  * [WordPress.DB.DirectDatabaseQuery: пользовательские функции кэширования запросов к базе данных](#wordpressdbdirectdatabasequery-custom-database-query-caching-functions)
+  * [WordPress.Security.NonceVerification/ValidatedSanitizedInput: пользовательские функции очистки ввода](#wordpresssecuritynonceverificationvalidatedsanitizedinput-custom-input-sanitization-functions)
+  * [WordPress.Security.ValidatedSanitizedInput: область проверки ввода](#wordpresssecurityvalidatedsanitizedinput-input-validation-scope)
   * [WordPress.Security.EscapeOutput: custom output escaping functions](#wordpresssecurityescapeoutput-custom-output-escaping-functions)
-  * [WordPress.Security.EscapeOutput: custom printing functions](#wordpresssecurityescapeoutput-custom-printing-functions)
-  * [WordPress.Security.NonceVerification: custom nonce verification functions](#wordpresssecuritynonceverification-custom-nonce-verification-functions)
-  * [WordPress.WhiteSpace.ControlStructureSpacing: blank lines at the start and end of control structures](#wordpresswhitespacecontrolstructurespacing-blank-lines-at-the-start-and-end-of-control-structures)
-  * [WordPress.WhiteSpace.ControlStructureSpacing: blank lines after control structures](#wordpresswhitespacecontrolstructurespacing-blank-lines-after-control-structures)
-  * [WordPress.WhiteSpace.ControlStructureSpacing: space before colon in alternative syntax](#wordpresswhitespacecontrolstructurespacing-space-before-colon-in-alternative-syntax)
-  * [WordPress.Arrays.ArrayDeclarationSpacing: forcing single item associative arrays to be multi-line](#wordpressarraysarraydeclarationspacing-forcing-single-item-associative-arrays-to-be-multi-line)
-  * [WordPress.Arrays.MultipleStatementAlignment: allow for new lines](#wordpressarraysmultiplestatementalignment-allow-for-new-lines)
-  * [WordPress.Arrays.MultipleStatementAlignment: allow non-exact alignment](#wordpressarraysmultiplestatementalignment-allow-non-exact-alignment)
-  * [WordPress.Arrays.MultipleStatementAlignment: maximum column](#wordpressarraysmultiplestatementalignment-maximum-column)
-  * [WordPress.Arrays.MultipleStatementAlignment: dealing with multi-line items](#wordpressarraysmultiplestatementalignment-dealing-with-multi-line-items)
-  * [WordPress.PHP.NoSilencedErrors: context code snippet length](#wordpressphpnosilencederrors-context-code-snippet-length)
-  * [WordPress.PHP.NoSilencedErrors: use build-in functions list](#wordpressphpnosilencederrors-use-build-in-functions-list)
-  * [WordPress.PHP.NoSilencedErrors: custom allowed functions list](#wordpressphpnosilencederrors-custom-allowed-functions-list)
-  * [WordPress.Utils.I18nTextDomainFixer: replace a text_domain](#wordpressutilsi18ntextdomainfixer-replace-a-text_domain)
+  * [WordPress.Security.EscapeOutput: пользовательские функции печати](#wordpresssecurityescapeoutput-custom-printing-functions)
+  * [WordPress.Security.NonceVerification: пользовательские функции проверки nonce](#wordpresssecuritynonceverification-custom-nonce-verification-functions)
+  * [WordPress.WhiteSpace.ControlStructureSpacing: пустые строки в начале и конце управляющих структур](#wordpresswhitespacecontrolstructurespacing-blank-lines-at-the-start-and-end-of-control-structures)
+  * [WordPress.WhiteSpace.ControlStructureSpacing: пустые строки после управляющих структур](#wordpresswhitespacecontrolstructurespacing-blank-lines-after-control-structures)
+  * [WordPress.WhiteSpace.ControlStructureSpacing: пробел перед двоеточием в альтернативном синтаксисе](#wordpresswhitespacecontrolstructurespacing-space-before-colon-in-alternative-syntax)
+  * [WordPress.Arrays.ArrayDeclarationSpacing: принудительное преобразование ассоциативных массивов с одним элементом в многострочный](#wordpressarraysarraydeclarationspacing-forcing-single-item-associative-arrays-to-be-multi-line)
+  * [WordPress.Arrays.MultipleStatementAlignment: разрешить новые строки](#wordpressarraysmultiplestatementalignment-allow-for-new-lines)
+  * [WordPress.Arrays.MultipleStatementAlignment: разрешить неточное выравнивание](#wordpressarraysmultiplestatementalignment-allow-non-exact-alignment)
+  * [WordPress.Arrays.MultipleStatementAlignment: максимальный столбец](#wordpressarraysmultiplestatementalignment-maximum-column)
+  * [WordPress.Arrays.MultipleStatementAlignment: работа с многострочными элементами](#wordpressarraysmultiplestatementalignment-dealing-with-multi-line-items)
+  * [WordPress.PHP.NoSilencedErrors: длина фрагмента контекстного кода](#wordpressphpnosilencederrors-context-code-snippet-length)
+  * [WordPress.PHP.NoSilencedErrors: используйте список встроенных функций](#wordpressphpnosilencederrors-use-build-in-functions-list)
+  * [WordPress.PHP.NoSiencedErrors: список разрешенных настраиваемых функций](#wordpressphpnosilencederrors-custom-allowed-functions-list)
+  * [WordPress.Utils.I18nTextDomainFixer: заменить текстовый_домен](#wordpressutilsi18ntextdomainfixer-replace-a-text_domain)
 - [Optional, but discouraged properties](#optional-but-discouraged-properties)
-  * [WordPress.WP.GlobalVariablesOverride: check in the global namespace](#wordpresswpglobalvariablesoverride-check-in-the-global-namespace)
-- [Removed properties](#removed-properties)
+  * [WordPress.WP.GlobalVariablesOverride: проверьте глобальное пространство имен](#wordpresswpglobalvariablesoverride-check-in-the-global-namespace)
+- [Удаленные свойства](#removed-properties)
   * [WordPress.WhiteSpace.ControlStructureSpacing: whitespace checking for closures](#wordpresswhitespacecontrolstructurespacing-whitespace-checking-for-closures)
-  * [WordPress.WhiteSpace.PrecisionAlignment: exempt certain tokens](#wordpresswhitespaceprecisionalignment-exempt-certain-tokens)
-  * [WordPress.WP.I18n: check for translators comments](#wordpresswpi18n-check-for-translators-comments)
+  * [WordPress.WhiteSpace.PrecisionAlignment: исключить определенные токены](#wordpresswhitespaceprecisionalignment-exempt-certain-tokens)
+  * [WordPress.WP.I18n: проверьте комментарии переводчиков](#wordpresswpi18n-check-for-translators-comments)
 
 
-## Properties strongly recommended to be set
+## Свойства настоятельно рекомендуется установить
 
-### WordPress.WP.I18n: setting your text domain
+### WordPress.WP.I18n: настройка текстового домена
 
-| Property name | Type  | Available since: |
-|---------------|-------|------------------|
-| `text_domain` | array | 0.10.0           |
+| Название свойства | Тип   | Доступно с: 
+|-------------------|-------|------------------|
+| `text_domain`     | array | 0.10.0           |
 
-The `WordPress.WP.I18n` sniff can optionally verify if all I18n function calls contain a `$text_domain` argument and whether the value of the `$text_domain` argument is valid. To execute this check one or more text-domains which should be considered valid **_must_** be provided in the `$text_domain` property in your custom ruleset or via the command-line.
+Снифф `WordPress.WP.I18n` может дополнительно проверить, содержат ли все вызовы функций I18n аргумент `$text_domain` и допустимо ли значение аргумента `$text_domain`. Чтобы выполнить эту проверку, один или несколько текстовых доменов, которые следует считать действительными, **_должны_** быть указаны в свойстве `$text_domain` в вашем пользовательском наборе правил или через командную строку.
 
-If this property is not set, these checks will be skipped.
+Если это свойство не установлено, эти проверки будут пропущены..
 
 ```xml
 <rule ref="WordPress.WP.I18n">
@@ -83,31 +83,31 @@ If this property is not set, these checks will be skipped.
 </rule>
 ```
 
-#### Setting text_domain from the command line (WordPressCS 0.11.0+)
+#### Установка text_domain из командной строки (WordPressCS 0.11.0+)
 
-This property can also be set from the command line.
+Это свойство также можно установить из командной строки.
 
-To set the property from the command line, use `--runtime-set text_domain` and pass a comma delimited list without spaces.
+Чтобы установить свойство из командной строки, используйте `--runtime-set text_domain` и передайте список, разделенный запятыми, без пробелов.
 ```bash
 phpcs -p . --standard=WordPress --runtime-set text_domain my-slug,default
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.NamingConventions.PrefixAllGlobals: prefix everything in the global namespace
+### WordPress.NamingConventions.PrefixAllGlobals: префикс всего в глобальном пространстве имен.
 
-| Property name | Type  | Available since: |
-|---------------|-------|------------------|
-| `prefixes`    | array | 0.12.0           |
+| Название свойства | Тип   | Доступно с: 
+|-------------------|-------|------------------|
+| `prefixes`        | array | 0.12.0           |
 
-Prefixing all functions, namespaces, classes, interfaces, traits, enums, variables, constants and hook names which are declared/defined in the global namespace is considered best practice to prevent naming collisions what with there being so many plugins and themes out there in the wider WordPress arena.
+Добавление префиксов ко всем функциям, пространствам имен, классам, интерфейсам, типажам, перечислениям, переменным, константам и именам хуков, которые объявлены/определены в глобальном пространстве имен, считается лучшей практикой для предотвращения конфликтов имен, поскольку в мире существует так много плагинов и тем. более широкая арена WordPress.
 
-The `WordPress.NamingConventions.PrefixAllGlobals` sniff can verify that prefixes are used in all the appropriate places.
+Снифф `WordPress.NamingConventions.PrefixAllGlobals` может проверить, что префиксы используются во всех соответствующих местах.
 
-To execute this check one or more prefixes which should be considered valid **_must_** be provided via the `$prefixes` property in your custom ruleset or via the command-line.
+Чтобы выполнить эту проверку, один или несколько префиксов, которые должны считаться действительными, **_должны_** быть указаны через свойство $prefixes` в вашем пользовательском наборе правил или через командную строку.
 
-If this property is not set, this sniff will not run.
+Если это свойство не установлено, этот анализ не будет запущен.
 
 ```xml
 <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
@@ -121,21 +121,21 @@ If this property is not set, this sniff will not run.
 </rule>
 ```
 
-#### Setting prefixes from the command line
+#### Установка префиксов из командной строки
 
-This property can also be set from the command line.
+Это свойство также можно установить из командной строки.
 
-To set the property from the command line, use `--runtime-set prefixes` and pass a comma delimited list without spaces.
+Чтобы установить свойство из командной строки, используйте `--runtime-set prefixes` и передайте список, разделенный запятыми, без пробелов
 ```bash
 phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### Various sniffs: set the minimum supported WP version
+### Различные сниффы: установите минимальную поддерживаемую версию WP
 
-| WordPress Sniff                | Property name        | Type   | Available since: |
+| WordPress Снифф                | Название свойства    | Тип    | Доступно с:      |
 |--------------------------------|----------------------|--------|------------------|
 | `DB.PreparedSQLPlaceholders`   | `minimum_wp_version` | string | 3.0.0            |
 | `WP.AlternativeFunctions`      | `minimum_wp_version` | string | 1.0.0            |
@@ -145,22 +145,22 @@ phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 | `WP.DeprecatedParameters`      | `minimum_wp_version` | string | 0.12.0           |
 | `WP.DeprecatedParameterValues` | `minimum_wp_version` | string | 1.0.0            |
 
-> :point_right: Prior to WordPressCS 3.0.0, the property name used was `minimum_supported_version`.
+> :point_right: До WordPressCS 3.0.0 именем свойства было `minimum_supported_version`.
 
-The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses`, `WordPress.WP.DeprecatedParameters`, `WordPress.WP.DeprecatedParameterValues` and `WordPress.WP.Capabilities` sniffs check for usage of deprecated WordPress functions, function parameters and capabilities.
+`WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses`, `WordPress.WP.DeprecatedParameters`, `WordPress.WP.DeprecatedParameterValues` и `WordPress.WP.Capabilities` проверяют использование устаревших функций WordPress, функция параметры и возможности.
 
-For deprecations before the `minimum_wp_version`, these will throw an error.
-For deprecations between the `minimum_wp_version` and the current release (inclusive), these will throw a warning.
+Если версия устарела до `minimum_wp_version`, это приведет к ошибке.
+В случае устаревших версий между `minimum_wp_version` и текущей версией (включительно) будет выдано предупреждение.
 
-For example: the function `add_object_page()` was deprecated in WP 4.5. If usage of this function is detected, the sniff will throw an error if the `minimum_wp_version` is `4.6` or higher. It will throw a warning if the `minimum_wp_version` is `4.5` or lower.
+Например: функция `add_object_page()` устарела в WP 4.5. Если обнаружено использование этой функции, анализатор выдаст ошибку, если минимальная_версия_wp равна 4.6 или выше. Он выдаст предупреждение, если `minimum_wp_version` равна 4,5 или ниже.
 
-Along the same lines, the `WordPress.WP.AlternativeFunctions` sniff will recommend WordPress alternatives for native PHP functions and will take the `minimum_wp_version` into account to make sure that the WP alternative is available in that version.
+Аналогичным образом, анализ `WordPress.WP.AlternativeFunctions` будет рекомендовать альтернативы WordPress для собственных функций PHP и будет учитывать `minimum_wp_version`, чтобы убедиться, что альтернатива WP доступна в этой версии.
 
-The `WordPress.DB.PreparedSQLPlaceholders` sniff uses the property to check whether the `%i` placeholder can be used.
+Обработчик `WordPress.DB.PreparedSQLPlaceholders` использует это свойство, чтобы проверить, можно ли использовать заполнитель `%i`.
 
-By default, the value of the `minimum_wp_version` property is set to three versions before the currently released WordPress version (disregarding patch releases).
+По умолчанию значение свойства `minimum_wp_version` установлено на три версии до текущей выпущенной версии WordPress (без учета выпусков патчей).
 
-For example: at the time of writing, the latest released WP version is `6.3.0`, so the default value of the `minimum_wp_version` property is currently `6.0`.
+Например: на момент написания последней выпущенной версией WP была `6.3.0`, поэтому значением по умолчанию для свойства `minimum_wp_version` в настоящее время является `6.0`.
 
 ```xml
 <rule ref="WordPress.WP.DeprecatedFunctions">
@@ -170,46 +170,46 @@ For example: at the time of writing, the latest released WP version is `6.3.0`, 
 </rule>
 ```
 
-#### Setting minimum supported WP version for all sniffs in one go (WordPressCS 0.14.0+)
+#### Установка минимальной поддерживаемой версии WP для всех сниффов за один раз (WordPressCS 0.14.0+)
 
-As this property becomes available to more and more sniffs and - in nearly all cases -, the same minimum supported WP version should be used for all sniffs using this property, the ability to set the minimum version via a configuration variable has been added to the sniff.
+Поскольку это свойство становится доступным для все большего количества сниффов и (почти во всех случаях) для всех сниффов, использующих это свойство, должна использоваться одна и та же минимальная поддерживаемая версия WP, в параметр конфигурации была добавлена ​​возможность устанавливать минимальную версию с помощью переменной конфигурации. нюхать.
 
-**Important:** The value passed to this configuration variable will take priority over the property value set for individual sniffs.
+**Важно!** Значение, переданное в эту переменную конфигурации, будет иметь приоритет над значением свойства, установленным для отдельных анализов.
 
 ```xml
 <config name="minimum_wp_version" value="4.5"/>
 ```
 
-> :point_right: Prior to WordPressCS 3.0.0, this config directive was called `minimum_supported_wp_version`.
+> :point_right: До WordPressCS 3.0.0 эта директива конфигурации называлась `minimum_supported_wp_version`.
 
-#### Setting minimum supported WP version from the command line (WordPressCS 0.14.0+)
+#### Установка минимально поддерживаемой версии WP из командной строки (WordPressCS 0.14.0+)
 
-Setting the property in one go for all sniffs via a configuration variable can also be done from the command line.
+Установить свойство за один раз для всех анализов через переменную конфигурации также можно выполнить из командной строки.
 
-To set the property from the command line, use `--runtime-set minimum_wp_version` and pass the version number.
+Чтобы установить свойство из командной строки, используйте --runtime-setминимальная_wp_version` и передайте номер версии.
 ```bash
 phpcs . --standard=WordPress --runtime-set minimum_wp_version 4.5
 ```
 
-> :point_right: Prior to WordPressCS 3.0.0, the setting name for CLI was called `minimum_supported_wp_version`.
+> :point_right: До WordPressCS 3.0.0 имя настройки для CLI называлось `minimum_supported_wp_version`.
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Files.FileName: allow filename exceptions for themes
+### WordPress.Files.FileName: разрешить исключения имен файлов для тем
 
-| Property name | Type | Default: | Available since: |
+| Название свойства    | Тип      | Доступно с:      |
 |---------------|------|----------|------------------|
 | `is_theme`    | bool | `false`  | 0.11.0           |
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
-> Files should be named descriptively using lowercase letters. Hyphens should separate words.
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) говорится:
+> Файлы должны называться описательно, используя строчные буквы. Дефисы должны разделять слова.
 
-While this is true for most files, there are some typical exceptions to this rule in the [theme hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/), such as `taxonomy-{custom_taxonomy}.php` or `archive-{post_type}.php`.
+Хотя это справедливо для большинства файлов, из этого правила есть некоторые типичные исключения в [иерархии тем](https://developer.wordpress.org/themes/basics/template-hierarchy/), например `taxonomy-{custom_taxonomy }.php` или `archive-{post_type}.php`.
 
-By default, those exceptions will *not* be taken into account and *will* trigger an error.
+По умолчанию эти исключения *не* учитываются и *вызывают* ошибку.
 
-If the project you are working on is a theme, you can set the `is_theme` property to `true` to allow theme hierarchy specific file name exceptions.
+Если проект, над которым вы работаете, является темой, вы можете установить для свойства is_theme значение true, чтобы разрешить исключения имен файлов, специфичных для иерархии тем.
 
 ```xml
 <rule ref="WordPress.Files.FileName">
@@ -219,21 +219,21 @@ If the project you are working on is a theme, you can set the `is_theme` propert
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WP.Capabilities: ensure recognition of custom capabilities
+### WordPress.WP.Capabilities: обеспечьте распознавание пользовательских возможностей.
 
-| Property name         | Type  | Available since: |
+| Название свойства     | Тип   | Доступно с:      |
 |-----------------------|-------|------------------|
 | `custom_capabilities` | array | 3.0.0            |
 
-The `WordPress.WP.Capabilities` sniff will verify that capabilities are used correctly.
-User capabilities should be used, not roles or deprecated capabilities.
+Анализ `WordPress.WP.Capabilities` проверит правильность использования возможностей.
+Следует использовать возможности пользователя, а не роли или устаревшие возможности.
 
-By default, unknown capabilities will be flagged by the sniff.
+По умолчанию неизвестные возможности будут отмечены при анализе.
 
-To ensure the sniff does not flag the use of custom capabilities registered by your plugin/theme, you can make those known to WordPressCS.
+Чтобы гарантировать, что анализ не пометит использование пользовательских возможностей, зарегистрированных вашим плагином/темой, вы можете сделать их известными WordPressCS.
 
 ```xml
 <rule ref="WordPress.WP.Capabilities">
@@ -246,33 +246,33 @@ To ensure the sniff does not flag the use of custom capabilities registered by y
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### Various sniffs: custom unit test classes
+### Различные варианты: пользовательские классы модульных тестов
 
-| WordPress Sniff                      | Property name         | Type  | Available since: |
+| WordPress Снифф                      | Название свойства     | Тип   | Доступно с:      |
 |--------------------------------------|-----------------------|-------|------------------|
 | `Files.Filename`                     | `custom_test_classes` | array | 0.12.0           |
 | `NamingConventions.PrefixAllGlobals` | `custom_test_classes` | array | 0.12.0           |
 | `WP.GlobalVariablesOverride`         | `custom_test_classes` | array | 0.11.0           |
 
-> :point_right: Prior to WordPressCS 3.0.0, this property was called `custom_test_class_whitelist`.
+> :point_right: До версии WordPressCS 3.0.0 это свойство называлось `custom_test_class_whitelist`.
 
-Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
+Некоторые правила могут быть сочтены чрезмерными при применении к модульным тестам, поскольку эти файлы не являются частью кода, который будет выполняться через WordPress.
 
-To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase`, `WP_UnitTestCase` or any of the other WordPress native test cases are ignored for those specific checks.
+С этой целью любые классы, которые расширяют `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase`, `WP_UnitTestCase` или любой другой собственный тестовый пример WordPress, игнорируются для этих конкретных проверок.
 
-To be specific, at this moment, exceptions are made for the following:
-* Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
-* File name rules do not apply to test classes. Files containing test classes should follow the naming conventions as expected by the test framework used; therefore, test classes are exempt from this rule.
-* No need to prefix your test classes/functions etc., defined in the global namespace. As these are not executed in the context of WordPress, there is no risk of naming collisions.
+В частности, на данный момент исключения сделаны для следующего:
+* Переопределение глобальных переменных в тестовых классах: иногда глобальные переменные WordPress необходимо перегружать в ситуациях модульного тестирования. Нюх позволяет это сделать.
+* Правила имен файлов не применяются к тестовым классам. Файлы, содержащие тестовые классы, должны соответствовать соглашениям об именах, предусмотренным используемой средой тестирования; поэтому тестовые классы освобождаются от этого правила.
+* Нет необходимости добавлять префиксы к вашим тестовым классам/функциям и т. д., определенным в глобальном пространстве имен. Поскольку они не выполняются в контексте WordPress, риск конфликтов имен отсутствует.
 
-You may be using a custom unit test base class in your WordPress application.
+Возможно, вы используете собственный базовый класс модульного теста в своем приложении WordPress.
 
-The `custom_test_classes` property allows you to declare the names of additional test classes.
+Свойство `custom_test_classes` позволяет объявлять имена дополнительных тестовых классов.
 
-It is recommended that you use the same lists for all sniffs which support this property.
+Рекомендуется использовать одни и те же списки для всех сниффов, поддерживающих это свойство.
 
 ```xml
 <rule ref="WordPress.WP.GlobalVariablesOverride">
@@ -285,7 +285,7 @@ It is recommended that you use the same lists for all sniffs which support this 
 </rule>
 ```
 
-Note that custom test case classes that aren't named `TestCase` or which are imported via a `use` statement are not considered. The following two examples will _not_ work:
+Обратите внимание, что пользовательские классы тестовых примеров, которые не называются TestCase или которые импортированы с помощью оператора use, не учитываются. Следующие два примера _не_ будут работать:
 
 ```php
 use My\Plugin\Integrations\MyTestCase;
@@ -300,13 +300,13 @@ use My\Plugin\Integrations\TestCase;
 class MySpecificTest extends TestCase {
 ```
 
-Instead, you'll need to do the following:
+Вместо этого вам нужно будет сделать следующее:
 
 ```php
 class MySpecificTest extends My\Plugin\Integrations\TestCase {
 ```
 
-**Pro-tip**: Instead of using the property, use an `<exclude-pattern>` for the project's tests directory/directories for each of these sniffs. For example:
+**Совет**: вместо использования свойства используйте `exclude-pattern` для каталога/каталогов тестов проекта для каждого из этих анализов. Например:
 
 ```xml
 <rule ref="WordPress.Files.FileName">
@@ -314,44 +314,44 @@ class MySpecificTest extends My\Plugin\Integrations\TestCase {
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-## Optional properties
+## Необязательные свойства
 
-### Various sniffs: excluding a group of checks
+### Различные сниффы: исключение группы проверок
 
-| WordPress Sniff                | Property name | Type      | Available since: | Groups:                                                                                                                                                                                                                              |
-|--------------------------------|---------------|-----------|------------------|------------------------------------------------------------------|
-| `DateTime.RestrictedFunctions` | `exclude`     | array     | 2.2.0            | `timezone_change`, `date`                                        |
-| `DB.RestrictedClasses`         | `exclude`     | array     | 0.10.0           | `mysql`                                                          |
-| `DB.RestrictedFunctions`       | `exclude`     | array     | 0.10.0           | `mysql`                                                          |
-| `DB.SlowDBQuery`               | `exclude`     | array     | 0.3.0            | `slow_db_query`                                                  |
-| `PHP.DevelopmentFunctions`     | `exclude`     | array     | 0.11.0           | `error_log`, `prevent_path_disclosure`                           |
-| `PHP.DiscouragedPHPFunctions`  | `exclude`     | array     | 0.11.0           | `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation` |
-| `PHP.DontExtract`              | `exclude`     | array     | 0.10.0           | `extract`                                                        |
-| `PHP.POSIXFunctions`           | `exclude`     | array     | 0.10.0           | `ereg`, `ereg_replace`, `split`                                  |
-| `PHP.RestrictedPHPFunctions`   | `exclude`     | array     | 0.14.0           | `create_function`                                                |
-| `Security.SafeRedirect`        | `exclude`     | array     | 1.0.0            | `wp_redirect`                                                    |
-| `WP.AlternativeFunctions`      | `exclude`     | array     | 0.11.0           | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `unlink`, `rename`, `file_system_operations` (was called `file_system_read` prior to 3.0.0), `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0) |
-| `WP.ClassNameCase`             | `exclude`     | array     | 3.0.0            | `wp_classes`, `wp_themes_classes`, `getid3_classes`, `phpmailer_classes`, `requests_classes`, `simplepie_classes` |
-| `WP.DiscouragedFunctions`      | `exclude`     | array     | 0.11.0           | `query_posts`, `wp_reset_query`                                  |
-| `WP.PostsPerPage`              | `exclude`     | array     | 1.0.0            | `posts_per_page`                                                 |
-| ~~`WP.DeprecatedFunctions`~~   | ~~`exclude`~~ | ~~array~~ | ~~0.11.0~~       | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code. |
-| ~~`WP.DeprecatedClasses`~~     | ~~`exclude`~~ | ~~array~~ | ~~0.12.0~~       | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code. |
-| ~~`WP.TimezoneChange`~~        | ~~`exclude`~~ | ~~array~~ | ~~0.11.0~~       | ~~`timezone_change`~~ This sniff has been removed as of WordPressCS 3.0.0 |
+| WordPress Снифф                | Название свойства    | Тип    | Доступно с:      | Группы:                                                             |        
+|--------------------------------|----------------------|-----------|------------------|------------------------------------------------------------------|
+| `DateTime.RestrictedFunctions` | `exclude`            | array     | 2.2.0            | `timezone_change`, `date`                                        |
+| `DB.RestrictedClasses`         | `exclude`            | array     | 0.10.0           | `mysql`                                                          |
+| `DB.RestrictedFunctions`       | `exclude`            | array     | 0.10.0           | `mysql`                                                          |
+| `DB.SlowDBQuery`               | `exclude`            | array     | 0.3.0            | `slow_db_query`                                                  |
+| `PHP.DevelopmentFunctions`     | `exclude`            | array     | 0.11.0           | `error_log`, `prevent_path_disclosure`                           |
+| `PHP.DiscouragedPHPFunctions`  | `exclude`            | array     | 0.11.0           | `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation` |
+| `PHP.DontExtract`              | `exclude`            | array     | 0.10.0           | `extract`                                                        |
+| `PHP.POSIXFunctions`           | `exclude`            | array     | 0.10.0           | `ereg`, `ereg_replace`, `split`                                  |
+| `PHP.RestrictedPHPFunctions`   | `exclude`            | array     | 0.14.0           | `create_function`                                                |
+| `Security.SafeRedirect`        | `exclude`            | array     | 1.0.0            | `wp_redirect`                                                    |
+| `WP.AlternativeFunctions`      | `exclude`            | array     | 0.11.0           | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `unlink`, `rename`, `file_system_operations` (was called `file_system_read` prior to 3.0.0), `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0) |
+| `WP.ClassNameCase`             | `exclude`            | array     | 3.0.0            | `wp_classes`, `wp_themes_classes`, `getid3_classes`, `phpmailer_classes`, `requests_classes`, `simplepie_classes` |
+| `WP.DiscouragedFunctions`      | `exclude`            | array     | 0.11.0           | `query_posts`, `wp_reset_query`                                  |
+| `WP.PostsPerPage`              | `exclude`            | array     | 1.0.0            | `posts_per_page`                                                 |
+| ~~`WP.DeprecatedFunctions`~~   | ~~`exclude`~~        | ~~array~~ | ~~0.11.0~~       | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code. |
+| ~~`WP.DeprecatedClasses`~~     | ~~`exclude`~~        | ~~array~~ | ~~0.12.0~~       | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code. |
+| ~~`WP.TimezoneChange`~~        | ~~`exclude`~~        | ~~array~~ | ~~0.11.0~~       | ~~`timezone_change`~~ This sniff has been removed as of WordPressCS 3.0.0 |
 
-There are a number of sniffs which use groups of functions, classes or array keys as the basis for their checks. The grouping is normally based on functionality.
+Существует ряд сниффов, которые используют группы функций, классов или ключей массива в качестве основы для своих проверок. Группировка обычно основана на функциональности.
 
-For example: the `error_log` group in the `WordPress.PHP.DevelopmentFunctions` sniff, checks for a number of error handling related functions, such as `error_log()`, `var_dump()`, `print_r()`, `debug_backtrace()` and more.
+Например: группа error_log в анализаторе WordPress.PHP.DevelopmentFunctions проверяет ряд функций, связанных с обработкой ошибок, таких как error_log(), var_dump(), print_r(), print. debug_backtrace()` и многое другое.
 
-One sniff can handle the checks for an unlimited number of groups. The groups currently handled by each sniff are listed in the table above.
+Один снифф может обрабатывать проверки неограниченного количества групп. Группы, которые в настоящее время обрабатываются каждым анализатором, перечислены в таблице выше.
 
-The `exclude` property allows you to disable the checks for one or more groups, without disabling the sniff completely.
+Свойство exclude позволяет отключить проверки для одной или нескольких групп, не отключая полностью анализ.
 
-To find out which group a particular function belongs to, have a look at the source code of the sniff or run PHPCS with the `-s` option to see the error codes. A code will look like `Standard.Category.Sniff.ErrorCode`. The group name will be the first part of the `errorCode`.
+Чтобы узнать, к какой группе принадлежит та или иная функция, посмотрите исходный код сниффа или запустите PHPCS с опцией `-s`, чтобы увидеть коды ошибок. Код будет выглядеть так: Standard.Category.Sniff.ErrorCode. Имя группы будет первой частью errorCode.
 
-The groups to be excluded should be provided as an array.
+Группы, подлежащие исключению, должны быть представлены в виде массива.
 
 ```xml
 <!-- Exclude one group. -->
@@ -374,25 +374,25 @@ The groups to be excluded should be provided as an array.
 </rule>
 ```
 
-If you don't want to disable a complete group, but only want to disable the message for _one particular check from a group_, you can use the `<exclude name="Standard.Category.Sniff.ErrorCode">` syntax in your ruleset.
+Если вы не хотите отключать всю группу, а хотите отключить сообщение только для _одной конкретной проверки из группы_, вы можете использовать синтаксис `<exclude name="Standard.Category.Sniff.ErrorCode">` в вашем набор правил.
 
-Note: If a sniff using this property only supplies one group, excluding that group will effectively disable the sniff. Using the `exclude` property rather than disabling the complete sniff, however, future proofs your ruleset for when more groups would be added to the sniff in the future.
+Примечание. Если анализ, использующий это свойство, предоставляет только одну группу, исключение этой группы фактически отключит анализ. Однако использование свойства `exclude` вместо отключения полного анализа позволяет в будущем проверить ваш набор правил на случай, если в будущем к анализу будут добавлены новые группы.
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Files.FileName: disregard class file name rules
+### WordPress.Files.FileName: игнорировать правила имени файла класса
 
-| Property name             | Type | Default: | Available since: |
+| Название свойства         | Тип  | Доступно с:                 |
 |---------------------------|------|----------|------------------|
 | `strict_class_file_names` | bool | `true`   | 0.11.0           |
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
-> Class file names should be based on the class name with `class-` prepended and the underscores in the class name replaced with hyphens.
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) говорится:
+> Имена файлов классов должны основываться на имени класса с добавлением `class-`, а символы подчеркивания в имени класса должны быть заменены дефисами.
 
-This rule applies to WordPress core, but you may want to deviate from it for personal projects.
+Это правило применимо к ядру WordPress, но вы можете отклониться от него для личных проектов.
 
-This check is turned on by default. To turn it off, set the `strict_class_file_names` property to `false`.
+Эта проверка включена по умолчанию. Чтобы отключить его, установите для свойства strict_class_file_names значение false.
 
 ```xml
 <rule ref="WordPress.Files.FileName">
@@ -402,23 +402,23 @@ This check is turned on by default. To turn it off, set the `strict_class_file_n
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.NamingConventions.ValidHookName: custom word delimiters in hook names
+### WordPress.NamingConventions.ValidHookName: пользовательские разделители слов в именах хуков
 
-| Property name              | Type   | Available since: |
+| Название свойства          | Тип    | Доступно с:      |
 |----------------------------|--------|------------------|
 | `additionalWordDelimiters` | string | 0.10.0           |
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
-> Use lowercase letters in action and filter names. Separate words via underscores.
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) говорится:
+> Используйте строчные буквы в названиях действий и фильтров. Разделяйте слова подчеркиванием.
 
-Words in hook names should only be separated by underscores `_`. However, historically, in WordPress Core dashes `-` were used as well. Similarly there are well-known WordPress plugins and themes which use a different word separator in hook names.
+Слова в именах хуков должны разделяться только подчеркиванием `_`. Однако исторически в WordPress Core также использовались тире «-». Точно так же существуют известные плагины и темы WordPress, которые используют другой разделитель слов в именах хуков.
 
-The `WordPress.NamingConventions.ValidHookName` sniff will - by default - only allow an underscore as a word separator. However, the `additionalWordDelimiters` property allows you to add one or more extra allowed word delimiters.
+Снифф `WordPress.NamingConventions.ValidHookName` по умолчанию разрешает только подчеркивание в качестве разделителя слов. Однако свойство «additionalWordDelimiters» позволяет вам добавить один или несколько дополнительных разрешенных разделителей слов.
 
-Each character passed to the property will be treated as an extra allowed word delimiter.
+Каждый символ, переданный свойству, будет рассматриваться как дополнительный разрешенный разделитель слов.
 
 ```xml
 <!-- Add one extra word delimiter. -->
@@ -436,25 +436,25 @@ Each character passed to the property will be treated as an extra allowed word d
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.NamingConventions.ValidVariableName: mixed case property name exceptions
+### WordPress.NamingConventions.ValidVariableName: исключения имен свойств в смешанном регистре
 
-| Property name               | Type  | Available since: |
+| Название свойства           | Тип   | Доступно с:      |
 |-----------------------------|-------|------------------|
 | `allowed_custom_properties` | array | 0.11.0           |
 
-> :point_right: Prior to WordPressCS 3.0.0, this property was called `customPropertiesWhitelist`.
+> :point_right: До версии WordPressCS 3.0.0 это свойство называлось `customPropertiesWhitelist`.
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
-> Use lowercase letters in variable names.
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) говорится:
+> Используйте строчные буквы в именах переменных.
 
-Variable and class property names should be lowercase. The `WordPress.NamingConventions.ValidVariableName` sniff will take known exceptions, such as PHP reserved variables and WordPress core variables and properties which were inconsistently named, into account.
+Имена переменных и свойств классов должны быть строчными. Обработчик `WordPress.NamingConventions.ValidVariableName` будет учитывать известные исключения, такие как зарезервированные переменные PHP, а также основные переменные и свойства WordPress, имена которых были непоследовательными.
 
-Still, if an application, for instance, uses external code modules and extends a PHP class from one of these modules which doesn't use snakecase property names, it may be unavoidable to use a certain mixed case class property.
+Тем не менее, если приложение, например, использует модули внешнего кода и расширяет класс PHP из одного из этих модулей, который не использует имена свойств змеиного регистра, может оказаться неизбежным использование определенного свойства класса со смешанным регистром.
 
-This sniff property allows you to declare a list of known mixed case class property names used in your application. The mixed case property names on this list will subsequently be disregarded by this sniff.
+Это свойство sniff позволяет вам объявить список известных имен свойств классов со смешанным регистром, используемых в вашем приложении. Имена свойств в смешанном регистре в этом списке впоследствии будут игнорироваться этим анализатором.
 
 ```xml
 <rule ref="WordPress.NamingConventions.ValidVariableName">
@@ -467,19 +467,18 @@ This sniff property allows you to declare a list of known mixed case class prope
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WP.CronInterval: minimum interval
+### WordPress.WP.CronInterval: минимальный интервал
 
-| Property name  | Type | Default: | Available since: |
+| Название свойства     | Тип      | Доступно с:      |
 |----------------|------|----------|------------------|
 | `min_interval` | int  | `900`    | 0.14.0           |
 
-The `WordPress.WP.CronInterval` sniff warns about cron schedules being added with a repeat frequency of less than 15 minutes (900 seconds).
+Снифф `WordPress.WP.CronInterval` предупреждает о добавлении расписаний cron с частотой повторения менее 15 минут (900 секунд).
 
-The `min_interval` property allows for setting an arbitrary minimum interval value. The value has to be passed in seconds.
-
+Свойство min_interval позволяет установить произвольное значение минимального интервала. Значение должно передаваться в секундах.
 ```xml
 <rule ref="WordPress.WP.CronInterval">
 	<properties>
@@ -488,18 +487,18 @@ The `min_interval` property allows for setting an arbitrary minimum interval val
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WP.PostsPerPage: customizing the post limit
+### WordPress.WP.PostsPerPage: настройка лимита сообщений
 
-| Property name    | Type | Default: | Available since: |
+| Название свойства       | Тип      | Доступно с:      |
 |------------------|------|----------|------------------|
 | `posts_per_page` | int  | `100`    | 0.14.0           |
 
-The `WordPress.WP.PostsPerPage` sniff warns about queries using a high pagination limit. By default _"high"_ is interpreted as _"more than 100 posts"_.
+Снифф `WordPress.WP.PostsPerPage` предупреждает о запросах, использующих высокий предел разбиения на страницы. По умолчанию _"high"_ интерпретируется как _"более 100 сообщений"_.
 
-The `posts_per_page` property allows for setting an arbitrary limit.
+Свойство posts_per_page позволяет установить произвольный лимит..
 
 ```xml
 <rule ref="WordPress.WP.PostsPerPage">
@@ -509,22 +508,22 @@ The `posts_per_page` property allows for setting an arbitrary limit.
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.DB.DirectDatabaseQuery: custom database query caching functions
+### WordPress.DB.DirectDatabaseQuery: пользовательские функции кэширования запросов к базе данных
 
-| Property name                | Type  | Available since: |
+| Название свойства            | Тип   | Доступно с:      |
 |------------------------------|-------|------------------|
 | `customCacheGetFunctions`    | array | 0.6.0            |
 | `customCacheSetFunctions`    | array | 0.6.0            |
 | `customCacheDeleteFunctions` | array | 0.6.0            |
 
-The `WordPress.DB.DirectDatabaseQuery` sniff checks any queries made to the database use cachable WP functions to prevent unnecessarily querying the database multiple times for the same query.
+Анализ `WordPress.DB.DirectDatabaseQuery` проверяет любые запросы, сделанные к базе данных, с использованием кэшируемых функций WP, чтобы предотвратить ненужные запросы к базе данных несколько раз для одного и того же запроса.
 
-Your application might have wrapper functions in place which handle the caching of database queries either via the WP native functions or via your own caching mechanism.
+Ваше приложение может иметь функции-оболочки, которые обрабатывают кэширование запросов к базе данных либо с помощью собственных функций WP, либо с помощью вашего собственного механизма кэширования.
 
-The above properties allow you to add the names of these functions to the list of functions which get/set/delete & cache database queries.
+Вышеуказанные свойства позволяют добавлять имена этих функций в список функций, которые get/set/delete и кэшируют запросы к базе данных.
 
 ```xml
 <rule ref="WordPress.DB.DirectDatabaseQuery">
@@ -543,28 +542,28 @@ The above properties allow you to add the names of these functions to the list o
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Security.NonceVerification/ValidatedSanitizedInput: custom input sanitization functions
+### WordPress.Security.NonceVerification/ValidatedSanitizedInput: пользовательские функции очистки ввода
 
-| WordPress Sniff                    | Property name                         | Type | Available since: |
+| WordPress Снифф                    | Название свойства                     | Тип           | Доступно с:      |
 |------------------------------------|---------------------------------------|---------------|------------------|
 | `Security.ValidatedSanitizedInput` | `customSanitizingFunctions`           | array         | 0.5.0            |
 | `Security.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array         | 0.5.0            |
 | `Security.NonceVerification`       | `customSanitizingFunctions`           | array         | 0.11.0           |
 | `Security.NonceVerification`       | `customUnslashingSanitizingFunctions` | array         | 0.11.0           |
 
-The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are unslashed and sanitized before use.
-The same checks are executed specifically for the nonce input variable in the `WordPress.Security.NonceVerification` sniff.
+Анализ `WordPress.Security.ValidatedSanitizedInput` проверяет, что входные переменные (`$_GET` / `$_POST`) не имеют косой черты и очищаются перед использованием.
+Те же проверки выполняются специально для входной переменной nonce в сниффе `WordPress.Security.NonceVerification`.
 
-To do so, all safe PHP and WordPress core unslashing and sanitization functions are taken into account.
+Для этого учитываются все безопасные функции удаления и очистки ядра PHP и WordPress.
 
-Your application might have wrapper functions in place which handle the unslashing and sanitization of user input either via the WP native functions or via other means.
+В вашем приложении могут быть встроенные функции-оболочки, которые обрабатывают разделение и очистку пользовательского ввода либо с помощью собственных функций WP, либо с помощью других средств.
 
-The above properties allow you to add the names of these functions to the lists of known functions which unslash/sanitize user input.
+Вышеупомянутые свойства позволяют добавлять имена этих функций в списки известных функций, которые устраняют косую черту или очищают пользовательский ввод.
 
-It is recommended that you use the same function lists for both properties for all sniffs which support these properties.
+Рекомендуется использовать одни и те же списки функций для обоих свойств для всех сниффов, поддерживающих эти свойства.
 
 ```xml
 <rule ref="WordPress.Security.ValidatedSanitizedInput">
@@ -592,19 +591,19 @@ It is recommended that you use the same function lists for both properties for a
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Security.ValidatedSanitizedInput: input validation scope
+### WordPress.Security.ValidatedSanitizedInput: область проверки ввода
 
-| Property name                    | Type | Default: | Available since: |
-|----------------------------------|------|----------|------------------|
-| `check_validation_in_scope_only` | bool | `false`  | 0.3.0            |
+| Название свойства                | Тип  | По умолчанию: | Доступно с:      |
+|----------------------------------|------|---------------|------------------|
+| `check_validation_in_scope_only` | bool | `false`       | 0.3.0            |
 
-The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are validated before use.
-_"Validated"_ in this context means that it should be verified that the input variable exists via `isset()` or `empty()` before using it.
+Снифф `WordPress.Security.ValidatedSanitizedInput` проверяет, что входные переменные (`$_GET` / `$_POST`) проверены перед использованием.
+_"Проверено"_ в этом контексте означает, что перед использованием необходимо проверить существование входной переменной с помощью `isset()` или `empty()`.
 
-The `check_validation_in_scope_only` variable allows for tweaking of where the sniff looks for this validation.
+Переменная `check_validation_in_scope_only` позволяет настроить, где анализатор ищет эту проверку.
 
 ```php
 // When `check_validation_in_scope_only` is `false`, this is considered valid:
@@ -622,7 +621,7 @@ if ( isset( $var ) ) {
 }
 ```
 
-By default, the property is set to `false`. You can change this in your ruleset to `true` if you want to limit the use of input variables to be within scoped validation conditions only.
+По умолчанию для свойства установлено значение `false`. Вы можете изменить это значение в своем наборе правил на `true`, если хотите ограничить использование входных переменных только условиями проверки области действия.
 
 ```xml
 <rule ref="WordPress.Security.ValidatedSanitizedInput">
@@ -632,22 +631,22 @@ By default, the property is set to `false`. You can change this in your ruleset 
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Security.EscapeOutput: custom output escaping functions
+### WordPress.Security.EscapeOutput: пользовательские функции экранирования вывода
 
 | Property name                | Type  | Available since: |
 |------------------------------|-------|------------------|
 | `customEscapingFunctions`    | array | 0.5.0 (0.3.0)    |
 | `customAutoEscapedFunctions` | array | 0.3.0            |
 
-The `WordPress.Security.EscapeOutput` sniff checks that all output is escaped.
-To do so, all PHP and WordPress core functions which safely escape data are taken into account.
+Снифф `WordPress.Security.EscapeOutput` проверяет, что весь вывод экранирован.
+Для этого учитываются все основные функции PHP и WordPress, которые безопасно экранируют данные.
 
-Your application might have wrapper functions in place which handle the output escaping of data either via the WordPress native functions or via other means.
+В вашем приложении могут быть функции-оболочки, которые обрабатывают экранирование выходных данных либо с помощью собственных функций WordPress, либо другими способами.
 
-The above properties allow you to add the names of these functions to the list of known functions which escape output (`customEscapingFunctions`) or to the list of known functions which return pre-escaped data (`customAutoEscapedFunctions`).
+Вышеупомянутые свойства позволяют вам добавлять имена этих функций в список известных функций, которые экранируют вывод (`customEscapingFunctions`), или в список известных функций, которые возвращают предварительно экранированные данные (`customAutoEscapedFunctions`).
 
 ```xml
 <rule ref="WordPress.Security.EscapeOutput">
@@ -663,21 +662,21 @@ The above properties allow you to add the names of these functions to the list o
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Security.EscapeOutput: custom printing functions
+### WordPress.Security.EscapeOutput: пользовательские функции печати
 
-| Property name             | Type  | Available since: |
+| Название свойства         | Тип   | Доступно с:      |
 |---------------------------|-------|------------------|
 | `customPrintingFunctions` | array | 0.4.0            |
 
-The `WordPress.Security.EscapeOutput` sniff checks that all output is escaped.
-To do so, the usage of all PHP and WordPress core functions and PHP language constructs which generate output - such as `echo`, `print()`, `_e()`, `wp_die()` - is checked.
+Снифф `WordPress.Security.EscapeOutput` проверяет, что весь вывод экранирован.
+Для этого проверяется использование всех основных функций PHP и WordPress, а также языковых конструкций PHP, которые генерируют выходные данные, таких как `echo`, `print()`, `_e()`, `wp_die()`.
 
-Your application might have dedicated functions in place which generate output. If you want to enforce the `WordPress.Security.EscapeOutput` sniff for data passed to these functions, you will need to add them to the list of functions which will be checked.
+В вашем приложении могут быть специальные функции, генерирующие выходные данные. Если вы хотите применить проверку `WordPress.Security.EscapeOutput` для данных, передаваемых в эти функции, вам нужно будет добавить их в список функций, которые будут проверяться.
 
-To do so, pass the names of your custom printing functions to the sniff via your ruleset.
+Для этого передайте имена ваших пользовательских функций печати в анализатор через ваш набор правил.
 
 ```xml
 <rule ref="WordPress.Security.EscapeOutput">
@@ -690,24 +689,24 @@ To do so, pass the names of your custom printing functions to the sniff via your
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Security.NonceVerification: custom nonce verification functions
+### WordPress.Security.NonceVerification: пользовательские функции проверки nonce
 
 | Property name                      | Type  | Available since: |
 |------------------------------------|-------|------------------|
 | `customNonceVerificationFunctions` | array | 0.5.0            |
 
-The `WordPress.Security.NonceVerification` sniff checks that a nonce verification call is made before any - non-nonce - input variables (`$_POST` / `$_FILE` / `$_GET` / `$_REQUEST`) are  used.
+Снифф `WordPress.Security.NonceVerification` проверяет, что вызов проверки nonce выполняется перед использованием любых входных переменных, не являющихся nonce (`$_POST`/`$_FILE`/`$_GET`/`$_REQUEST`).
 
-To do so, the sniff searches for a function call to known WordPress core functions which verify a nonce.
+Для этого анализатор ищет вызов известных основных функций WordPress, которые проверяют nonce.
 
-If you are unclear about why you should use nonces, please refer to the [Developer blog](https://developer.wordpress.org/news/2023/08/understand-and-use-wordpress-nonces-properly/).
+Если вам неясно, почему вам следует использовать одноразовые номера, обратитесь к [блогу разработчиков] (https://developer.wordpress.org/news/2023/08/understand-and-use-wordpress-nonces-properly/).
 
-Your application might have wrapper functions in place which handle the nonce verification either via the WordPress native functions or via other means.
+В вашем приложении могут быть функции-оболочки, которые обрабатывают проверку nonce либо с помощью собственных функций WordPress, либо другими способами.
 
-The above property allows you to add the names of these functions to the list of known nonce verification functions.
+Вышеупомянутое свойство позволяет добавлять имена этих функций в список известных функций проверки `nonce`.
 
 ```xml
 <rule ref="WordPress.Security.NonceVerification">
@@ -719,18 +718,18 @@ The above property allows you to add the names of these functions to the list of
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WhiteSpace.ControlStructureSpacing: blank lines at the start and end of control structures
+### WordPress.WhiteSpace.ControlStructureSpacing: пустые строки в начале и конце управляющих структур.
 
-| Property name      | Type | Default: | Available since: |
+| Название свойства  | Тип  | Доступно с:                 |
 |--------------------|------|----------|------------------|
 | `blank_line_check` | bool | `false`  | 0.2.0            |
 
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines at the start and end of control structures and to remove these with the fixer.
+Обработчик `WordPress.WhiteSpace.ControlStructureSpacing` имеет возможность проверять наличие случайных пустых строк в начале и конце управляющих структур и удалять их с помощью средства исправления.
 
-This check is turned off by default. To turn it on, set the `blank_line_check` property to `true`.
+По умолчанию эта проверка отключена. Чтобы включить его, установите для свойства `blank_line_check` значение `true`.
 
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
@@ -740,18 +739,18 @@ This check is turned off by default. To turn it on, set the `blank_line_check` p
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WhiteSpace.ControlStructureSpacing: blank lines after control structures
+### WordPress.WhiteSpace.ControlStructureSpacing: пустые строки после управляющих структур
 
 | Property name            | Type | Default: | Available since: |
 |--------------------------|------|----------|------------------|
 | `blank_line_after_check` | bool | `true`   | 0.3.0            |
 
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines after control structures and to removed these with the fixer.
+Обработчик `WordPress.WhiteSpace.ControlStructureSpacing` имеет возможность проверять наличие пустых строк после управляющих структур и удалять их с помощью средства исправления.
 
-This check is turned on by default. To turn it off, set the `blank_line_after_check` property to `false`.
+Эта проверка включена по умолчанию. Чтобы отключить его, установите для свойства `blank_line_after_check` значение `false`.
 
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
@@ -761,16 +760,16 @@ This check is turned on by default. To turn it off, set the `blank_line_after_ch
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WhiteSpace.ControlStructureSpacing: space before colon in alternative syntax
+### WordPress.WhiteSpace.ControlStructureSpacing: пробел перед двоеточием в альтернативном синтаксисе
 
-| Property name        | Type   | Default:   | Available since: |
+| Название свойства    | Тип    | Доступно с:                   |
 |----------------------|--------|------------|------------------|
 | `space_before_colon` | string | `required` | 0.4.0            |
 
-For [control structures using alternative syntax](http://php.net/manual/en/control-structures.alternative-syntax.php) - as often used in themes - the `WordPress.WhiteSpace.ControlStructureSpacing` sniff checks for a space between the condition and the colon.
+Для [структур управления, использующих альтернативный синтаксис](http://php.net/manual/en/control-structures.alternative-syntax.php) – как часто используется в темах – снифф `WordPress.WhiteSpace.ControlStructureSpacing` проверяет наличие пробел между условием и двоеточием.
 
 ```php
 // Good:
@@ -785,9 +784,9 @@ Foo!
 <?php endif; ?>
 ```
 
-This space is required by default.
+Это пространство требуется по умолчанию.
 
-You can change this requirement by setting the `space_before_colon` property. Allowed values: `required`, `forbidden` (space not allowed), `optional` (check is skipped).
+Вы можете изменить это требование, установив свойство space_before_colon. Допустимые значения: «обязательный», «запрещенный» (пробел не разрешен), «необязательный» (проверка пропускается).
 
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
@@ -797,19 +796,19 @@ You can change this requirement by setting the `space_before_colon` property. Al
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Arrays.ArrayDeclarationSpacing: forcing single item associative arrays to be multi-line
+### WordPress.Arrays.ArrayDeclarationSpacing: принудительное преобразование ассоциативных массивов из одного элемента в многострочные.
 
-| Property name                                      | Type | Default: | Available since: |
-|----------------------------------------------------|------|----------|------------------|
-| `allow_single_item_single_line_associative_arrays` | bool | `true`   | 0.14.0           |
+| Название свойства                                  | Тип  | По умолчанию: | Доступно с:      |
+|----------------------------------------------------|------|---------------|------------------|
+| `allow_single_item_single_line_associative_arrays` | bool | `true`        | 0.14.0           |
 
-Since WordPressCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any associative array was multi-line.
-In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item associative arrays and the sniff has been adjusted accordingly. This change is included in WordPressCS since version 0.14.0.
+Начиная с WordPressCS 0.11.0, снифф `WordPress.Arrays.ArrayDeclarationSpacing` содержал проверку того, что любой ассоциативный массив является многострочным.
+В августе 2017 года руководство WP Core было скорректировано и теперь требует этого только для многоэлементных ассоциативных массивов, и анализ был скорректирован соответствующим образом. Это изменение включено в WordPressCS начиная с версии 0.14.0.
 
-By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all associative arrays, independently of the number of array items.
+Установив для свойстваallow_single_item_single_line_associative_arrays значение false, анализатор вернется к исходному поведению и продолжит требовать многострочного форматирования для всех ассоциативных массивов, независимо от количества элементов массива.
 
 ```xml
 <rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
@@ -819,18 +818,18 @@ By setting the `allow_single_item_single_line_associative_arrays` property to `f
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Arrays.MultipleStatementAlignment: allow for new lines
+### WordPress.Arrays.MultipleStatementAlignment: разрешить появление новых строк
 
-| Property name    | Type | Default: | Available since: |
-|------------------|------|----------|------------------|
-| `ignoreNewlines` | bool | `true`   | 0.14.0           |
+| Название свойства  | Тип  | По умолчанию: | Доступно с:      |
+|--------------------|------|---------------|------------------|
+| `ignoreNewlines`   | bool | `true`        | 0.14.0           |
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
+Анализ `WordPress.Arrays.MultipleStatementAlignment` проверяет, что все операторы присваивания массива, то есть двойные стрелки - `=>` -, в многострочном массиве с несколькими операторами выровнены.
 
-To avoid excessively long lines, sometimes the array assignment operator will be on a new line:
+Чтобы избежать чрезмерно длинных строк, иногда оператор присваивания массива будет находиться на новой строке:
 ```php
 $array = array(
     'really_long_array_key'
@@ -838,9 +837,9 @@ $array = array(
 );
 ```
 
-By default this style of array definition is allowed.
+По умолчанию этот стиль определения массива разрешен.
 
-By setting the `ignoreNewlines` property to `false`, you can force the sniff to throw errors for this and to auto-fix this when running `phpcbf`.
+Установив для свойства `ignoreNewlines` значение `false`, вы можете заставить анализатор выдавать ошибки и автоматически исправлять их при запуске `phpcbf`.
 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -850,36 +849,36 @@ By setting the `ignoreNewlines` property to `false`, you can force the sniff to 
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Arrays.MultipleStatementAlignment: allow non-exact alignment
+### WordPress.Arrays.MultipleStatementAlignment: разрешить неточное выравнивание
 
-| Property name | Type | Default: | Available since: |
-|---------------|------|----------|------------------|
-| `exact`       | bool | `true`   | 0.14.0           |
+| Название свойства  | Тип  | По умолчанию: | Доступно с:      |
+|--------------------|------|---------------|------------------|
+| `exact`            | bool | `true`        | 0.14.0           |
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
+Анализ `WordPress.Arrays.MultipleStatementAlignment` проверяет, что все операторы присваивания массива, то есть двойные стрелки - `=>` -, в многострочном массиве с несколькими операторами выровнены.
 
-If the `exact` property is `true` (default), the alignment has to be exactly 1 space from the end of the widest index.
+Если свойство exact имеет значение true (по умолчанию), выравнивание должно быть ровно на 1 пробел от конца самого широкого индекса.
 
-By setting the `exact` property to `false`, this behaviour can be made more lenient.
+Установив для свойства `exact` значение `false`, такое поведение можно сделать более мягким.
 
-When set to `false`, the largest index key + 1 space is taken as a minimum and if a predominant number of items is already aligned at a position which is more than the minimum, this predominant alignment position is taken as the preferred alignment.
+Если установлено значение `false`, наибольший ключ индекса + 1 пробел принимается как минимум, и если преобладающее количество элементов уже выровнено по позиции, превышающей минимальное, эта преобладающая позиция выравнивания принимается как предпочтительное выравнивание.
 
-This allows for cleaner diffs as the array operators do not have to be realigned when the array item with the largest key is taken out.
+Это позволяет получить более чистые различия, поскольку операторы массива не нужно перестраивать при удалении элемента массива с наибольшим ключом.
 
-Example:
+Пример:
 ```php
 /*
- * With `exact` set to `true`, this array would be fixed to align at the end
- * of `even_longer_key` + 1 space.
- * With `exact` set to `false`, the below would be accepted as a valid alignment.
+ * Если для параметра `exact` установлено значение `true`, этот массив будет зафиксирован для выравнивания по концу.
+ * of `even_longer_key` + 1 пробел.
+ * Если для `exact` установлено значение `false`, приведенное ниже выравнивание будет принято как допустимое.
  *
- * And with `exact` set to `false`, taking the `even_longer_key` array item
- * out of the array would not impact the alignment, while with `exact` set
- * to `true`, the assignment operators for the whole array would need
- * to be re-aligned.
+ * И если для параметра `exact` установлено значение `false`, берется элемент массива `even_longer_key`
+ * выход из массива не повлияет на выравнивание, тогда как с установленным `exact`
+ * для `true`, операторы присваивания для всего массива потребуют
+ * подлежит повторному выравниванию.
  */
 $array = array(
     'short_key'         => 'value',
@@ -896,31 +895,31 @@ $array = array(
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Arrays.MultipleStatementAlignment: maximum column
+### WordPress.Arrays.MultipleStatementAlignment: максимальный столбец
 
-| Property name | Type | Default: | Available since: |
-|---------------|------|----------|------------------|
-| `maxColumn`   | int  | `1000`   | 0.14.0           |
+| Название свойства  | Тип  | По умолчанию: | Доступно с:      |
+|--------------------|------|---------------|------------------|
+| `maxColumn`        | int  | `1000`        | 0.14.0           |
 
-> **Note**: while the sniff default is `1000`, the `WordPress-Core` setting for this property is `60`!
+> **Примечание**: хотя значение по умолчанию для анализа составляет `1000`, значение параметра `WordPress-Core` для этого свойства равно `60`!
 >
-> As the `WordPress-Core` ruleset is included in the `WordPress` and `WordPress-Extra` rulesets, this value of `60` will be inherited by these two rulesets.
+> Поскольку набор правил `WordPress-Core` включен в наборы правил `WordPress` и `WordPress-Extra`, значение `60` будет унаследовано этими двумя наборами правил.
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
+Анализ `WordPress.Arrays.MultipleStatementAlignment` проверяет, что все операторы присваивания массива, то есть двойные стрелки - `=>` `-`, в многострочном массиве с несколькими операторами выровнены.
 
-When an array contains very long keys or has a lot or indentation/nesting, this alignment could make the lines even longer.
+Если массив содержит очень длинные ключи или имеет много отступов/вложенности, такое выравнивание может сделать строки еще длиннее.
 
-To avoid excessively long lines, the maximum position within a line at which an array assignment operator will be aligned is determined by the `maxColumn` property.
+Чтобы избежать чрезмерно длинных строк, максимальная позиция в строке, по которой будет выровнен оператор присваивания массива, определяется свойством `maxColumn`.
 
-For example, if this value is set to `60`, as it is for the `WordPress-Core` ruleset, it will:
-- if the expected column < 60, align at the expected column.
-- if the expected column >= 60, align at column 60.
-- for the outliers, i.e. the array indexes where the end position goes past column 60, it will not align the arrow, the sniff will just make sure there is only one space between the end of the array index and the double arrow.
+Например, если для этого значения установлено значение `60`, как и для набора правил `WordPress-Core`, оно будет:
+- если ожидаемый столбец `< 60`, выровнять по ожидаемому столбцу.
+- если ожидаемый столбец `>= 60`, выровнять по столбцу `60`.
+- для выбросов, то есть индексов массива, где конечная позиция выходит за пределы столбца `60`, стрелка не будет выравниваться, анализатор просто убедится, что между концом индекса массива и двойной стрелкой есть только один пробел.
 
-N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentation, so setting it very low is not a good idea.
+N.B.: Значение `maxColumn` считается жестким, т.е. включает отступы, поэтому устанавливать его очень низкое значение не рекомендуется.
 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -930,46 +929,46 @@ N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentati
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Arrays.MultipleStatementAlignment: dealing with multi-line items
+### WordPress.Arrays.MultipleStatementAlignment: работа с многострочными элементами
 
-| Property name         | Type   | Default: | Available since: |
-|-----------------------|--------|----------|------------------|
-| `alignMultilineItems` | string | `always` | 0.14.0           |
+| Название свойства     | Тип    | По умолчанию: | Доступно с:      |
+|-----------------------|--------|---------------|------------------|
+| `alignMultilineItems` | string | `always`      | 0.14.0           |
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
+Анализ `WordPress.Arrays.MultipleStatementAlignment` проверяет, что все операторы присваивания массива, то есть двойные стрелки - `=>` `-`, в многострочном массиве с несколькими операторами выровнены.
 
-Sometimes, however, there may be complex nested arrays which makes alignment of the top-level array assignment operators awkward.
+Однако иногда могут существовать сложные вложенные массивы, что затрудняет выравнивание операторов присваивания массива верхнего уровня.
 
-With this property, you can toggle whether or not to align the arrow operator for multi-line array items, such as array items with another array as the value.
+С помощью этого свойства вы можете включить или отключить выравнивание оператора стрелки для элементов многострочного массива, например элементов массива со значением другого массива.
 
-**Note**:
-Whether or not an item is regarded as multi-line is based on the **value** of the item, not the key.
+**Примечание**:
+Вопрос о том, считается ли элемент многострочным, зависит от **значения** элемента, а не от ключа.
 
-#### Valid values for the property are:
-- `always`:   Default. Align all arrays items regardless of single/multi-line.
-- `never`:    Never align array items which span multiple lines.
+#### Допустимые значения свойства:
+- `всегда`: по умолчанию. Выровнять все элементы массива независимо от однострочного/многострочного.
+- `никогда`: никогда не выравнивать элементы массива, занимающие несколько строк.
 
-    This will enforce one space between the array index and the double arrow operator for multi-line array items, independently of the alignment of the rest of the array items.
+    Это обеспечит наличие одного пробела между индексом массива и оператором двойной стрелки для элементов многострочного массива, независимо от выравнивания остальных элементов массива.
 
-    Multi-line items where the arrow is already aligned with the "expected" alignment, however, will be left alone.
-- operator + number :  Only align the operator for multi-line arrays items if the percentage of multi-line items passes the comparison.
-    - As it is a percentage, the number has to be between 0 and 100.
-    - Supported operators: `<`, `<=`, `>`, `>=`, `==`, `=`, `!=`, `<>`
-    - The percentage is calculated against all array items (with and without assignment operator).
-    - The (new) expected alignment will be calculated based only on the items being aligned.
-    - Multi-line items where the arrow is already aligned with the (new) "expected" alignment, however, will be left alone.
+    Однако многострочные элементы, в которых стрелка уже выровнена по «ожидаемому» выравниванию, останутся в покое.
+- оператор + число: выравнивайте оператор для элементов многострочных массивов только в том случае, если процент многострочных элементов проходит сравнение.
+    - Поскольку это процент, число должно быть от 0 до 100.
+    - Поддерживаемые операторы: `<`, `<=`, `>`, `>=`, `==`, `=`, `!=`, `<>`
+    - Процент рассчитывается для всех элементов массива (с оператором присваивания и без него).
+    — (Новое) ожидаемое выравнивание будет рассчитываться только на основе выравниваемых элементов.
+    - Однако многострочные элементы, в которых стрелка уже выровнена по (новому) «ожидаемому» выравниванию, останутся в покое.
 
-    Examples:
-    * Setting this to `!=100` or `<100` means that alignment will be enforced, unless *all* array items are multi-line.
-       This is probably the most commonly desired situation.
-    * Setting this to `=100` means that alignment will only be enforced, if *all* array items are multi-line.
-    * Setting this to `<50` means that the majority of array items need to be single line before alignment is enforced for multi-line items in the array.
-    * Setting this to `=0` is useless as in that case there are no multi-line items in the array anyway.
+    Примеры:
+    * Установка значения `!=100` или `<100` означает, что выравнивание будет выполняться, если только *все* элементы массива не являются многострочными.
+       Вероятно, это наиболее часто желаемая ситуация.
+    * Установка значения `=100` означает, что выравнивание будет выполняться только в том случае, если *все* элементы массива многострочные.
+    * Установка значения `<50` означает, что большинство элементов массива должны быть однострочными, прежде чем выравнивание будет выполняться для многострочных элементов массива.
+    * Установка этого значения в `=0` бесполезна, поскольку в этом случае в массиве все равно нет многострочных элементов.
 
-This setting will respect the `ignoreNewlines` and `maxColumnn` settings.
+Этот параметр будет учитывать настройки `ignoreNewlines` и `maxColumnn`.
 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -979,20 +978,20 @@ This setting will respect the `ignoreNewlines` and `maxColumnn` settings.
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.PHP.NoSilencedErrors: context code snippet length
+### WordPress.PHP.NoSilencedErrors: длина фрагмента контекстного кода
 
-| Property name    | Type | Default: | Available since: |
-|------------------|------|----------|------------------|
-| `context_length` | int  | `6`      | 1.1.0            |
+| Название свойства   | Тип  | По умолчанию: | Доступно с:      |
+|---------------------|------|---------------|------------------|
+| `context_length`    | int  | `6`           | 1.1.0            |
 
-The `WordPress.PHP.NoSilencedErrors` sniff detects usage of the PHP error control operator `@`.
+Анализ `WordPress.PHP.NoSilencedErrors` обнаруживает использование оператора контроля ошибок PHP `@`.
 
-The warning message from this sniff, displays a short snippet of code to provide a clue to the context in which the use of the error control operator was detected.
+Предупреждающее сообщение из этого фрагмента кода отображает короткий фрагмент кода, который дает представление о контексте, в котором было обнаружено использование оператора контроля ошибок.
 
-The `context_length` property allows customizing the length (in tokens) of the code snippet to be displayed.
+Свойство context_length позволяет настроить длину (в токенах) отображаемого фрагмента кода.
 
 ```xml
 <rule ref="WordPress.PHP.NoSilencedErrors">
@@ -1002,36 +1001,36 @@ The `context_length` property allows customizing the length (in tokens) of the c
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.PHP.NoSilencedErrors: use build-in functions list
+### WordPress.PHP.NoSilencedErrors: использовать список встроенных функций
 
-| Property name         | Type | Default: | Available since: |
-|-----------------------|------|----------|------------------|
-| `usePHPFunctionsList` | bool | `true`   | 1.1.0            |
+| Название свойства     | Тип  | По умолчанию: | Доступно с:      |
+|-----------------------|------|---------------|------------------|
+| `usePHPFunctionsList` | bool | `true`        | 1.1.0            |
 
-> :point_right: Prior to WordPressCS 3.0.0, this property was called `use_default_whitelist`.
+> :point_right: До WordPressCS 3.0.0 это свойство называлось `use_default_whitelist`.
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#error-control-operator) states:
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#error-control-operator) говорится:
 
-> > PHP supports one error control operator: the at sign (@). When prepended to an expression in PHP, any diagnostic error that might be generated by that expression will be suppressed.
+> > PHP поддерживает один оператор контроля ошибок: знак `(@)`. При добавлении к выражению в PHP любая диагностическая ошибка, которая может быть сгенерирована этим выражением, будет подавлена.
 >
-> While this operator does exist in Core, it is often used lazily instead of doing proper error checking. Its use is highly discouraged.
+> Хотя этот оператор существует в `Core`, он часто используется лениво вместо правильной проверки ошибок. Его использование крайне не рекомендуется.
 
-The `WordPress.PHP.NoSilencedErrors` sniff detects usage of the PHP error control operator `@`.
+Анализ `WordPress.PHP.NoSilencedErrors` обнаруживает использование оператора контроля ошибок PHP `@`.
 
-In rare cases, no amount of error checking can prevent PHP errors from being thrown and the use of the error control operator could be considered legitimate.
+В редких случаях никакая проверка ошибок не может предотвратить возникновение ошибок PHP, и использование оператора контроля ошибок можно считать законным.
 
-The `WordPress.PHP.NoSilencedErrors` sniff comes with a default list of a limited set of known native PHP functions for which this applies.
+Снифф `WordPress.PHP.NoSilencedErrors` поставляется со списком по умолчанию ограниченного набора известных встроенных функций PHP, к которым это применимо.
 
-While the warnings these functions throw are legitimate and should be allowed to be logged, a case can also be made that these should be silenced for end-users who have no clue how to handle these type of warnings.
+Хотя предупреждения, выдаваемые этими функциями, являются законными и должны быть разрешены для регистрации, также можно предположить, что их следует отключить для конечных пользователей, которые не имеют ни малейшего понятия, как обрабатывать предупреждения такого типа.
 
-The `usePHPFunctionsList` property determines whether the build-in list of known functions should be used by the sniff or not.
+Свойство `usePHPFunctionsList` определяет, должен ли при анализе использоваться встроенный список известных функций или нет.
 
-For the `WordPress-Core` ruleset, this property is set to the default, `true`.
+Для набора правил `WordPress-Core` для этого свойства установлено значение по умолчанию — true.
 
-For the `WordPress-Extra` ruleset, this property is set to `false`, i.e. the error control operator should not be used at all.
+Для набора правил `WordPress-Extra` для этого свойства установлено значение `false`, т. е. оператор контроля ошибок вообще не должен использоваться.
 
 ```xml
 <rule ref="WordPress.PHP.NoSilencedErrors">
@@ -1041,26 +1040,26 @@ For the `WordPress-Extra` ruleset, this property is set to `false`, i.e. the err
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.PHP.NoSilencedErrors: custom allowed functions list
+### WordPress.PHP.NoSilencedErrors: список разрешенных настраиваемых функций.
 
-| Property name                | Type  | Available since: |
+| Название свойства            | Тип   | Доступно с:      |
 |------------------------------|-------|------------------|
 | `customAllowedFunctionsList` | array | 1.1.0            |
 
-> :point_right: Prior to WordPressCS 3.0.0, this property was called `custom_whitelist`.
+> :point_right: До WordPressCS 3.0.0 это свойство называлось `custom_whitelist`.
 
-The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#error-control-operator) states:
+В WordPress [Справочнике по стандартам кодирования PHP] (https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#error-control-operator) говорится:
 
-> > PHP supports one error control operator: the at sign (@). When prepended to an expression in PHP, any diagnostic error that might be generated by that expression will be suppressed.
+> PHP поддерживает один оператор контроля ошибок: знак `(@)`. При добавлении к выражению в PHP любая диагностическая ошибка, которая может быть сгенерирована этим выражением, будет подавлена.
 >
-> While this operator does exist in Core, it is often used lazily instead of doing proper error checking. Its use is highly discouraged.
+> Хотя этот оператор существует в Core, он часто используется лениво вместо правильной проверки ошибок. Его использование крайне не рекомендуется.
 
-The `WordPress.PHP.NoSilencedErrors` sniff detects usage of the PHP error control operator `@`.
+Анализ `WordPress.PHP.NoSilencedErrors` обнаруживает использование оператора контроля ошибок PHP `@`.
 
-The `customAllowedFunctionsList` property allows for providing a list of function names, for which - when the error control operator is detected as being used for that function - no warning will be thrown.
+Свойство `customAllowedFunctionsList` позволяет предоставить список имен функций, для которых - когда оператор контроля ошибок обнаруживается как используемый для этой функции - предупреждение не выдается.
 
 ```xml
 <rule ref="WordPress.PHP.NoSilencedErrors">
@@ -1073,24 +1072,24 @@ The `customAllowedFunctionsList` property allows for providing a list of functio
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.Utils.I18nTextDomainFixer: replace a text_domain
+### WordPress.Utils.I18nTextDomainFixer: заменить text_domain
 
-| Property name     | Type   | Available since: |
-|-------------------|--------|------------------|
-| `old_text_domain` | array  | 1.2.0            |
-| `new_text_domain` | string | 1.2.0            |
+| Название свойства     | Тип    | Доступно с:      |
+|-----------------------|--------|------------------|
+| `old_text_domain`     | array  | 1.2.0            |
+| `new_text_domain`     | string | 1.2.0            |
 
-The `WordPress.Utils.I18nTextDomainFixer` sniff can replace the text domain used in a code-base.
+Снифф `WordPress.Utils.I18nTextDomainFixer` может заменить текстовый домен, используемый в базе кода.
 
-The sniff can fix the text domains in both I18n function calls as well as in a plugin/theme header.
+Снифф может исправить текстовые домены как в вызовах функций `I18n`, так и в заголовке плагина/темы.
 
-To activate the sniff, both properties need to be set.
+Чтобы активировать анализ, необходимо установить оба свойства.
 
-Set `old_text_domain` to an array with one or more (old) text domain names which need to be replaced.
-Set `new_text_domain` to the correct (new) text domain as a string.
+Задайте для `old_text_domain` массив с одним или несколькими (старыми) именами текстовых доменов, которые необходимо заменить.
+Установите для `new_text_domain` правильный (новый) текстовый домен в виде строки.
 
 ```xml
 <rule ref="WordPress.Utils.I18nTextDomainFixer">
@@ -1104,29 +1103,29 @@ Set `new_text_domain` to the correct (new) text domain as a string.
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-## Optional, but discouraged properties
+## Необязательные, но нежелательные свойства
 
-### WordPress.WP.GlobalVariablesOverride: check in the global namespace
+### WordPress.WP.GlobalVariablesOverride: проверить глобальное пространство имен
 
-| Property name           | Type | Default: | Available since: |
+| Название свойства       | Тип  | По умолчанию: | Доступно с: |
 |-------------------------|------|----------|------------------|
 | `treat_files_as_scoped` | bool | `false`  | 1.1.0            |
 
-The `WordPress.WP.GlobalVariablesOverride` sniff checks if WordPress variables declared in the global namespace are being overridden by plugins or themes - which is bad practice as it makes them unreliable for other plugins/themes as well as for WordPress itself.
+Снифф `WordPress.WP.GlobalVariablesOverride` проверяет, переопределяются ли переменные WordPress, объявленные в глобальном пространстве имен, плагинами или темами - что является плохой практикой, поскольку делает их ненадежными для других плагинов/тем, а также для самого WordPress.
 
-Sometimes files - most notably _views_ - are included from within a function in another file, making all variable declarations within the _view_ file local to that function.
-In that case, this sniff is likely to throw false positives - since WordPressCS 1.1.0 -.
+Иногда файлы - особенно _views_ - включаются из функции в другой файл, делая все объявления переменных в файле _view_ локальными для этой функции.
+В этом случае этот анализ может привести к ложным срабатываниям (начиная с WordPressCS 1.1.0).
 
-Prior to WordPressCS 1.1.0, the sniff would only check variables within the global namespace of a file when a `global` statement referencing the variable would be encountered.
+До версии WordPressCS 1.1.0 анализатор проверял переменные только в глобальном пространстве имен файла, когда встречался `глобальный` оператор, ссылающийся на переменную.
 
-> While including the _view_ from within a function may be the common usecase for such a file, there is no _guarantee_ that the _view_ file will always be included from within a function, so using variable names which intersect with the WordPress global variables should still be considered bad practice.
+> Хотя включение _view_ из функции может быть распространенным вариантом использования такого файла, нет _гарантии_ того, что файл _view_ всегда будет включаться из функции, поэтому использование имен переменных, которые пересекаются с глобальными переменными WordPress, все равно следует использовать. считается плохой практикой.
 
-To revert to the pre-WordPressCS 1.1.0 sniff behaviour, the `treat_files_as_scoped` property can be set to `true`.
+Чтобы вернуться к поведению анализа до версии WordPressCS 1.1.0, для свойства `treat_files_as_scoped` можно установить значение `true`.
 
-Unfortunately, at this time, it is not possible to set this property for only a select group of files. With that in mind, setting this property is discouraged.
+К сожалению, в настоящее время невозможно установить это свойство только для выбранной группы файлов. Учитывая это, установка этого свойства не рекомендуется.
 
 ```xml
 <rule ref="WordPress.WP.GlobalVariablesOverride">
@@ -1136,29 +1135,29 @@ Unfortunately, at this time, it is not possible to set this property for only a 
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-## Removed properties
+## Удалены свойства
 
 <details>
 
-<summary>Historical reference of removed properties</summary>
+<summary>Историческая справка об удаленных объектах недвижимости</summary>
 
-### WordPress.WhiteSpace.ControlStructureSpacing: whitespace checking for closures
+### WordPress.WhiteSpace.ControlStructureSpacing: проверка пробелов на замыкания
 
-> :x: This property has been removed in WordPressCS 3.0.0.
-> Closures will now always be enforced to have 1 space between the `function` keyword and the open parentheses.
+> :x: Это свойство было удалено в WordPressCS 3.0.0.
+> Замыкания теперь всегда будут иметь 1 пробел между ключевым словом `function` и открывающими круглыми скобками.
 
-| Property name                      | Type | Default: | Available since: | Removed: |
-|------------------------------------|------|----------|------------------|----------|
-| `spaces_before_closure_open_paren` | int  | `-1`     | 0.7.0            | 3.0.0    |
+| Название свойства                  | Тип  | По умолчанию: | Доступно с:      | Удаленно: |
+|------------------------------------|------|---------------|------------------|-----------|
+| `spaces_before_closure_open_paren` | int  | `-1`          | 0.7.0            | 3.0.0     |
 
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check whether there is a space between the `function` keyword and the open parenthesis for [closures](http://php.net/manual/en/functions.anonymous.php).
+Снифф `WordPress.WhiteSpace.ControlStructureSpacing` имеет возможность проверить, есть ли пробел между ключевым словом `function` и открывающей круглой скобкой для [замыканий] (http://php.net/manual/en/functions.anonymous. php).
 
-This check is turned off by default.
+По умолчанию эта проверка отключена.
 
-To turn it on, set the `spaces_before_closure_open_paren` property to either `0` (space forbidden: `function() {}` ) or `1` (space required: `function () {}`).
+Чтобы включить его, установите для свойства `spaces_before_closure_open_paren` значение либо `0` (пробел запрещен: `function() {}` ), либо `1` (требуется пробел: `function () {}`).
 
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
@@ -1168,22 +1167,22 @@ To turn it on, set the `spaces_before_closure_open_paren` property to either `0`
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WhiteSpace.PrecisionAlignment: exempt certain tokens
+### WordPress.WhiteSpace.PrecisionAlignment: исключить определенные токены
 
-> :x: This sniff has been replaced in WordPressCS 3.0.0 by the [`Universal.Whitespace.PrecisionAlignment`](https://github.com/PHPCSStandards/PHPCSExtra#universalwhitespaceprecisionalignment-wrench-books) sniff.
+> :x: Этот фрагмент был заменен в WordPressCS 3.0.0 на фрагмент [`Universal.Whitespace.PrecisionAlignment`](https://github.com/PHPCSStandards/PHPCSExtra#universalwhitespaceprecisionalignment-wrench-books).
 
-| Property name           | Type  | Available since: | Removed: |
+| Название свойства       | Тип   | Доступно с:      | Удаленно:|
 |-------------------------|-------|------------------|----------|
 | `ignoreAlignmentTokens` | array | 0.14.0           | 3.0.0    |
 
-The `WordPress.WhiteSpace.PrecisionAlignment` sniff detects precision alignment, i.e. indentation to a position not equal to a tab-stop.
+Обработчик `WordPress.WhiteSpace.PrecisionAlignment` обнаруживает точное выравнивание, то есть отступ до позиции, не равной позиции табуляции.
 
-Precision alignment is rarely needed and discouraged for WordPress Core.
+Точное выравнивание редко требуется и не рекомендуется для WordPress Core.
 
-The `ignoreAlignmentTokens` property allows for providing a list of tokens for which (preceding) precision alignment should be ignored.
+Свойство `ignoreAlignmentTokens` позволяет предоставить список токенов, для которых (предыдущее) точное выравнивание должно игнорироваться.
 
 ```xml
 <rule ref="WordPress.WhiteSpace.PrecisionAlignment">
@@ -1196,18 +1195,18 @@ The `ignoreAlignmentTokens` property allows for providing a list of tokens for w
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 
-### WordPress.WP.I18n: check for translators comments
+### WordPress.WP.I18n: проверьте комментарии переводчиков
 
 > :x: This property has been removed in WordPressCS 3.0.0.
 
-| Property name               | Type | Default: | Available since: | Removed: |
-|-----------------------------|------|----------|------------------|----------|
-| `check_translator_comments` | bool | `true`   | 0.11.0           | 3.0.0    |
+| Название свойства           | Тип  | По умолчанию: |Доступно с:       | Удаленно:|
+|-----------------------------|------|---------------|------------------|----------|
+| `check_translator_comments` | bool | `true`        | 0.11.0           | 3.0.0    |
 
-Allows to turn off checking for translators comments for text strings containing placeholders.
+Позволяет отключить проверку комментариев переводчиков для текстовых строк, содержащих заполнители.
 
 ```xml
 <rule ref="WordPress.WP.I18n">
@@ -1217,7 +1216,7 @@ Allows to turn off checking for translators comments for text strings containing
 </rule>
 ```
 
-Note: Alternatively, you can achieve the same effect by using the following syntax in your custom ruleset:
+Примечание. Альтернативно вы можете добиться того же эффекта, используя следующий синтаксис в своем собственном наборе правил:
 ```xml
 <rule ref="WordPress">
 	<exclude name="WordPress.WP.I18n.TranslatorsCommentWrongStyle"/>
@@ -1225,6 +1224,6 @@ Note: Alternatively, you can achieve the same effect by using the following synt
 </rule>
 ```
 
-<p align="right"><a href="#table-of-contents">back to top</a></p>
+<p align="right"><a href="#table-of-contents">вернуться</a></p>
 
 </details>
